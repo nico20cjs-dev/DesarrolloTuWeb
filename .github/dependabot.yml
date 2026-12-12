@@ -1,0 +1,15 @@
+# Avisa con un pull request cuando hay actualizaciones de dependencias o de las
+# acciones de GitHub, sobre todo las de seguridad. Nada se aplica solo: se revisa y se aprueba.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencias:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

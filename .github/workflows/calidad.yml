@@ -1,0 +1,54 @@
+# Controles de calidad y seguridad. Corren en cada push y en cada pull request
+# hacia main: si alguno falla, el cambio queda marcado en rojo antes de publicarse.
+name: Calidad y seguridad
+
+on:
+  push:
+    branches: [main, rediseno-astro]
+  pull_request:
+    branches: [main]
+
+# Permisos mínimos: el workflow solo necesita leer el código.
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Compilar y verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Las acciones van fijadas por hash para que nadie pueda cambiarlas sin que lo veamos.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias (exactas, según package-lock)
+        run: npm ci
+
+      - name: Dependencias sin vulnerabilidades conocidas
+        run: npm audit --audit-level=moderate
+
+      - name: Revisión de tipos y errores de Astro
+        run: npm run check
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Controles del sitio compilado
+        run: npm run verificar
+
+      - name: Lighthouse (velocidad, accesibilidad, buenas prácticas y SEO)
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
+        with:
+          configPath: ./lighthouserc.json
+          temporaryPublicStorage: false
