@@ -1,0 +1,26 @@
+---
+// Íconos SVG en línea: sin fuentes de íconos externas.
+interface Props {
+  name: 'code' | 'search' | 'ads' | 'course' | 'whatsapp' | 'mail' | 'menu' | 'close' | 'sun' | 'moon' | 'check' | 'arrow';
+  class?: string;
+}
+const { name, class: className = 'h-6 w-6' } = Astro.props;
+const stroke = { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
+---
+{name === 'whatsapp' ? (
+  <svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.96 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+) : (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+    {name === 'code' && <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />}
+    {name === 'search' && <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>}
+    {name === 'ads' && <><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z" /><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" /></>}
+    {name === 'course' && <><path d="m2 9 10-5 10 5-10 5L2 9Z" /><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6" /></>}
+    {name === 'mail' && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>}
+    {name === 'menu' && <path d="M4 7h16M4 12h16M4 17h16" />}
+    {name === 'close' && <path d="M6 6l12 12M18 6 6 18" />}
+    {name === 'sun' && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
+    {name === 'moon' && <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />}
+    {name === 'check' && <path d="m5 12 5 5L20 7" />}
+    {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
+  </svg>
+)}

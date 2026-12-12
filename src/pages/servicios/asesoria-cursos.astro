@@ -1,0 +1,34 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SERVICES } from '../../config/site';
+const service = SERVICES.find((s) => s.slug === 'asesoria-cursos')!;
+---
+<ServicePage
+  service={service}
+  description="Asesoría para crear y vender tu curso online en Tiendup o Hotmart: estructura, carga de contenidos, medios de pago y página de venta."
+  headline="Lanzá tu curso online sin pelearte con la plataforma"
+  intro="Tenés el conocimiento y querés venderlo como curso. Nosotros nos ocupamos de la parte técnica en Tiendup o Hotmart: armamos la estructura, cargamos los contenidos, configuramos los cobros y dejamos lista la página de venta."
+  whatsappMessage="Hola, quiero consultar por la asesoría para cursos online."
+  includes={[
+    'Ayuda para elegir entre Tiendup y Hotmart según tu caso',
+    'Alta y configuración de la cuenta',
+    'Estructura del curso en módulos y clases',
+    'Carga de videos, materiales y descargables',
+    'Configuración de precios y medios de pago',
+    'Página de venta clara y lista para compartir',
+    'Campañas de Google Ads hacia tu curso, si las querés',
+  ]}
+  steps={[
+    { title: 'Diagnóstico', text: 'Vemos tu curso, tu público y qué plataforma te conviene.' },
+    { title: 'Estructura', text: 'Ordenamos el contenido en módulos y clases.' },
+    { title: 'Configuración', text: 'Cargamos todo, configuramos cobros y la página de venta.' },
+    { title: 'Lanzamiento', text: 'Probamos la compra de punta a punta y te enseñamos a manejarlo.' },
+  ]}
+  faqs={[
+    { q: '¿Ustedes son parte de Tiendup o Hotmart?', a: 'No. Somos una asesoría independiente: trabajamos con esas plataformas pero no pertenecemos a ellas. Tu cuenta queda siempre a tu nombre.' },
+    { q: '¿Qué plataforma me conviene?', a: 'Depende de dónde estén tus alumnos, cómo querés cobrar y qué tipo de curso tenés. Lo vemos en la primera charla.' },
+    { q: '¿Graban o editan los videos?', a: 'No producimos los videos: vos aportás el contenido y nosotros nos ocupamos de organizarlo, cargarlo y dejar todo listo para vender.' },
+  ]}
+>
+  <p class="mt-4 text-sm text-slate-500">Asesoría independiente. Tiendup y Hotmart son marcas de sus respectivos dueños.</p>
+</ServicePage>

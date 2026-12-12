@@ -1,0 +1,33 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SERVICES } from '../../config/site';
+const service = SERVICES.find((s) => s.slug === 'desarrollo-web')!;
+---
+<ServicePage
+  service={service}
+  description="Diseño y desarrollo de sitios web a medida en Argentina: rápidos, seguros, adaptados al celular y listos para aparecer en Google."
+  headline="Un sitio web que trabaja para tu negocio"
+  intro="Diseñamos y programamos tu sitio desde cero: rápido en el celular, fácil de usar y pensado para que la gente te escriba. Lo dejamos publicado, con dominio, HTTPS y formulario funcionando."
+  whatsappMessage="Hola, quiero consultar por un sitio web."
+  includes={[
+    'Diseño a medida, adaptado a celulares, tablets y computadoras',
+    'Textos ordenados para que se entienda qué ofrecés',
+    'Formulario de contacto y botón de WhatsApp',
+    'SEO básico: títulos, descripciones y sitemap para Google',
+    'Publicación con HTTPS y conexión de tu dominio',
+    'Optimización de imágenes y velocidad de carga',
+    'Una charla final para que sepas cómo seguir',
+  ]}
+  steps={[
+    { title: 'Charla inicial', text: 'Nos contás tu negocio, tus clientes y qué querés lograr con el sitio.' },
+    { title: 'Propuesta', text: 'Te pasamos qué páginas tendría, cómo se vería y un presupuesto en pesos.' },
+    { title: 'Diseño y desarrollo', text: 'Armamos el sitio y te mostramos avances para que opines en el camino.' },
+    { title: 'Publicación', text: 'Lo publicamos, probamos todo en celulares reales y te lo entregamos.' },
+  ]}
+  faqs={[
+    { q: '¿Cuánto cuesta un sitio web?', a: 'Depende de cuántas páginas y funciones necesites. Te pasamos un presupuesto en pesos después de una primera charla, sin compromiso.' },
+    { q: '¿Cuánto tarda?', a: 'Un sitio institucional chico suele estar en pocas semanas. El plazo exacto lo definimos en la propuesta según el alcance.' },
+    { q: '¿Necesito tener dominio y hosting?', a: 'No hace falta que lo tengas resuelto: te asesoramos para elegir y registrar el dominio, y nos ocupamos de la publicación.' },
+    { q: '¿Voy a poder cambiar cosas después?', a: 'Sí. Definimos juntos qué partes vas a querer actualizar y armamos el sitio para que sea simple hacerlo, o lo hacemos nosotros.' },
+  ]}
+/>

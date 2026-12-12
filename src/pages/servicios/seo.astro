@@ -1,0 +1,31 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SERVICES } from '../../config/site';
+const service = SERVICES.find((s) => s.slug === 'seo')!;
+---
+<ServicePage
+  service={service}
+  description="Posicionamiento SEO en Google para negocios de Argentina: auditoría técnica, palabras clave, contenidos y Google Search Console."
+  headline="Que te encuentren en Google sin pagar cada clic"
+  intro="El SEO es lo que hace que tu sitio aparezca cuando alguien busca lo que ofrecés. Revisamos tu sitio, encontramos qué te frena y lo mejoramos para atraer visitas que se convierten en consultas."
+  whatsappMessage="Hola, quiero consultar por SEO para mi sitio."
+  includes={[
+    'Auditoría técnica: velocidad, indexación, errores y estructura',
+    'Investigación de las búsquedas que hacen tus clientes',
+    'Mejora de títulos, descripciones y textos de cada página',
+    'Configuración de Google Search Console y del sitemap',
+    'Perfil de empresa en Google para búsquedas locales',
+    'Informe claro de qué hicimos y qué sigue',
+  ]}
+  steps={[
+    { title: 'Diagnóstico', text: 'Analizamos tu sitio y cómo aparece hoy en Google.' },
+    { title: 'Plan', text: 'Te mostramos qué búsquedas conviene trabajar y en qué orden.' },
+    { title: 'Mejoras', text: 'Aplicamos los cambios técnicos y de contenido en tu sitio.' },
+    { title: 'Seguimiento', text: 'Medimos con Search Console y ajustamos según los resultados.' },
+  ]}
+  faqs={[
+    { q: '¿En cuánto tiempo se ven resultados?', a: 'El SEO es gradual: los primeros cambios suelen notarse en semanas o meses según la competencia. Si necesitás visitas ya, se puede combinar con Google Ads.' },
+    { q: '¿Garantizan el primer puesto en Google?', a: 'No. Nadie puede garantizar posiciones, porque las decide Google. Lo que sí hacemos es aplicar buenas prácticas y medir el avance de forma transparente.' },
+    { q: '¿Sirve si mi sitio no lo hicieron ustedes?', a: 'Sí. Trabajamos sobre sitios existentes; si la plataforma limita mucho lo que se puede hacer, te lo decimos en el diagnóstico.' },
+  ]}
+/>

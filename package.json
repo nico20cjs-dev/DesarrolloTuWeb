@@ -1,0 +1,35 @@
+{
+  "name": "duplaweb",
+  "version": "1.0.0",
+  "description": "Sitio de Dupla Web",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nico20cjs-dev/DesarrolloTuWeb.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nico20cjs-dev/DesarrolloTuWeb/issues"
+  },
+  "homepage": "https://github.com/nico20cjs-dev/DesarrolloTuWeb#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

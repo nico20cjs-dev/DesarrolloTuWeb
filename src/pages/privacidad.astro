@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+<Base title="Privacidad y términos" description={`Política de privacidad y términos de ${SITE.name}.`}>
+  <section class="container-page max-w-3xl py-16 md:py-24">
+    <span class="eyebrow">Legales</span>
+    <h1 class="text-4xl font-extrabold leading-tight md:text-5xl">Privacidad y términos</h1>
+    <div class="prose-page mt-8">
+      <p>Última actualización: diciembre de 2026.</p>
+
+      <h2>1. Qué datos recolectamos</h2>
+      <p>Solo los que nos das al completar el formulario de contacto o al escribirnos: nombre, email, teléfono (opcional) y el mensaje. No usamos cookies de seguimiento ni publicidad en este sitio.</p>
+
+      <h2>2. Para qué los usamos</h2>
+      <p>Para responder tu consulta, preparar presupuestos y, si nos contratás, prestar el servicio. No vendemos ni cedemos tus datos a terceros.</p>
+
+      <h2>3. Quién más los procesa</h2>
+      <ul>
+        <li><strong>Netlify</strong>, que aloja el sitio y recibe los envíos del formulario.</li>
+        <li><strong>WhatsApp</strong> y nuestro proveedor de email, si nos escribís por esos medios.</li>
+      </ul>
+
+      <h2>4. Tus derechos (Ley 25.326)</h2>
+      <p>Podés pedir acceso, rectificación, actualización o supresión de tus datos escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. El acceso es gratuito a intervalos no inferiores a seis meses, salvo interés legítimo. La Agencia de Acceso a la Información Pública es el órgano de control de la Ley 25.326 y atiende denuncias y reclamos.</p>
+
+      <h2>5. Propiedad intelectual (Ley 11.723)</h2>
+      <p>Los diseños, códigos y textos que creamos a medida se transfieren al cliente una vez cancelados los honorarios pactados. Podemos mostrar los trabajos terminados en nuestro portafolio, salvo que acordemos lo contrario.</p>
+
+      <h2>6. Contratación</h2>
+      <p>Alcance, plazos y costos de cada trabajo se detallan en una propuesta escrita. Las relaciones comerciales se rigen por el Código Civil y Comercial de la Nación y, cuando corresponda, por la Ley 24.240 de Defensa del Consumidor.</p>
+
+      <h2>7. Marcas de terceros</h2>
+      <p>Google, Google Ads, Tiendup, Hotmart y WhatsApp son marcas de sus respectivos dueños. {SITE.name} es una asesoría independiente y no pertenece a esas empresas.</p>
+
+      <h2>8. Jurisdicción</h2>
+      <p>Ante cualquier controversia, son competentes los tribunales ordinarios de la Ciudad Autónoma de Buenos Aires, bajo las leyes de la República Argentina.</p>
+    </div>
+  </section>
+</Base>

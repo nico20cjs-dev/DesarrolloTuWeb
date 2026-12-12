@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import Icon from '../../components/Icon.astro';
+import { SERVICES } from '../../config/site';
+---
+<Base title="Servicios" description="Desarrollo web, SEO, Google Ads y asesoría para vender cursos en Tiendup o Hotmart. Presupuestos en pesos.">
+  <section class="container-page py-16 md:py-24">
+    <span class="eyebrow">Servicios</span>
+    <h1 class="max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Lo que hacemos</h1>
+    <p class="muted mt-6 max-w-2xl text-lg">Podés contratar un servicio solo o combinarlos: un sitio nuevo con SEO desde el inicio, o una campaña de Google Ads que lleve alumnos a tu curso.</p>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {SERVICES.map((s) => (
+        <a href={`/servicios/${s.slug}`} class="card group transition-colors hover:border-primary">
+          <Icon name={s.icon} class="h-10 w-10 text-primary dark:text-sky-300" />
+          <h2 class="mt-6 text-2xl font-bold">{s.title}</h2>
+          <p class="muted mt-3 leading-relaxed">{s.short}</p>
+          <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary dark:text-sky-300">Ver detalle <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CallToAction />
+</Base>

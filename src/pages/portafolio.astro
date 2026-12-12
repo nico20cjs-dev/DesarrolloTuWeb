@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+import mensajes from '../assets/img/mensajes-con-alas.png';
+import verSalud from '../assets/img/ver-salud.png';
+
+const projects = [
+  {
+    id: 'mensajes-con-alas',
+    name: 'Mensajes con Alas',
+    url: 'https://mensajesconalas.com/',
+    rubro: 'Bienestar y desarrollo personal',
+    image: mensajes,
+    alt: 'Página de inicio del sitio Mensajes con Alas',
+    services: ['Desarrollo web', 'SEO'],
+    text: 'Sitio institucional liviano, hecho a medida, con foco en la velocidad de carga y en que se encuentre en Google.',
+  },
+  {
+    id: 'ver-salud',
+    name: 'Ver Salud',
+    url: 'https://versalud.com.ar/',
+    rubro: 'Salud domiciliaria',
+    image: verSalud,
+    alt: 'Página de inicio del sitio Ver Salud',
+    services: ['Desarrollo web', 'SEO', 'Google Ads'],
+    text: 'Sitio para un servicio de atención médica domiciliaria, con campañas de Google Ads y medición con Google Analytics.',
+  },
+];
+---
+<Base title="Portafolio" description="Sitios web y campañas que hicimos para negocios reales en Argentina.">
+  <section class="container-page py-16 md:py-24">
+    <span class="eyebrow">Portafolio</span>
+    <h1 class="text-4xl font-extrabold leading-tight md:text-5xl">Trabajos recientes</h1>
+    <div class="mt-14 space-y-20">
+      {projects.map((p, i) => (
+        <article id={p.id} class="grid scroll-mt-24 items-center gap-10 lg:grid-cols-2">
+          <Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 50vw, 90vw" class={`w-full rounded-lg border border-line/60 dark:border-slate-700 ${i % 2 ? 'lg:order-2' : ''}`} />
+          <div>
+            <p class="eyebrow">{p.rubro}</p>
+            <h2 class="text-3xl font-extrabold">{p.name}</h2>
+            <p class="muted mt-4 text-lg leading-relaxed">{p.text}</p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {p.services.map((s) => <li class="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary dark:bg-sky-300/10 dark:text-sky-300">{s}</li>)}
+            </ul>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 font-bold text-primary dark:text-sky-300">Visitar el sitio <Icon name="arrow" class="h-4 w-4" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CallToAction title="¿El próximo es el tuyo?" />
+</Base>

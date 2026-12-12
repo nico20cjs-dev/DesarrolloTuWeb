@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappUrl } from '../config/site';
+---
+<Base title="¡Gracias!" description="Recibimos tu consulta." noindex>
+  <section class="container-page py-24 text-center md:py-32">
+    <Icon name="check" class="mx-auto h-14 w-14 text-primary dark:text-sky-300" />
+    <h1 class="mt-6 text-4xl font-extrabold md:text-5xl">¡Recibimos tu consulta!</h1>
+    <p class="muted mx-auto mt-4 max-w-lg text-lg">Te respondemos a la brevedad. Si es urgente, escribinos por WhatsApp.</p>
+    <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="btn-whatsapp"><Icon name="whatsapp" class="h-5 w-5" /> WhatsApp</a>
+      <a href="/" class="btn-outline">Volver al inicio</a>
+    </div>
+  </section>
+</Base>

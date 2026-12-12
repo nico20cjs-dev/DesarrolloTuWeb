@@ -1,0 +1,31 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SERVICES } from '../../config/site';
+const service = SERVICES.find((s) => s.slug === 'google-ads')!;
+---
+<ServicePage
+  service={service}
+  description="Campañas de Google Ads para negocios de Argentina: búsqueda, seguimiento de conversiones con Google Analytics y optimización continua."
+  headline="Aparecé arriba en Google desde el primer día"
+  intro="Con Google Ads llegás a las personas que están buscando justo lo que ofrecés. Armamos y gestionamos tus campañas para que cada peso de inversión traiga consultas reales, y te mostramos los resultados con números."
+  whatsappMessage="Hola, quiero consultar por campañas de Google Ads."
+  includes={[
+    'Armado de la cuenta y de las campañas de búsqueda',
+    'Elección de palabras clave y anuncios según tu negocio',
+    'Medición de conversiones con Google Analytics',
+    'Revisión y ajuste periódico de las campañas',
+    'Informe mensual claro: inversión, clics y consultas',
+    'Recomendaciones para mejorar la página a la que llegan los anuncios',
+  ]}
+  steps={[
+    { title: 'Objetivos', text: 'Definimos qué querés conseguir y cuánto querés invertir.' },
+    { title: 'Armado', text: 'Creamos campañas, anuncios y la medición de resultados.' },
+    { title: 'Lanzamiento', text: 'Publicamos y controlamos de cerca las primeras semanas.' },
+    { title: 'Optimización', text: 'Ajustamos palabras, anuncios y presupuesto según los datos.' },
+  ]}
+  faqs={[
+    { q: '¿Cuánto tengo que invertir en anuncios?', a: 'Lo definimos juntos según tu rubro y objetivo. La inversión en anuncios se le paga directo a Google y es aparte de nuestros honorarios.' },
+    { q: '¿Necesito tener sitio web?', a: 'Conviene, porque los anuncios llevan a una página. Si no tenés, podemos armarla o preparar una página específica para la campaña.' },
+    { q: '¿Puedo pausar las campañas?', a: 'Sí, en cualquier momento. La cuenta de Google Ads queda a tu nombre.' },
+  ]}
+/>

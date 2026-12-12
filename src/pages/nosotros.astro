@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { SITE } from '../config/site';
+---
+<Base title="Nosotros" description={`Somos ${SITE.founders.join(' y ')}: un estudio digital chico, con trato directo y trabajo a medida.`}>
+  <section class="container-page py-16 md:py-24">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <span class="eyebrow">Nosotros</span>
+        <h1 class="text-4xl font-extrabold leading-tight md:text-5xl">Somos {SITE.founders.join(' y ')}.</h1>
+        <div class="prose-page mt-6 text-lg">
+          <p>Somos un estudio digital chico, y es a propósito: cuando nos escribís, hablás con los mismos que diseñan, programan y miden tus resultados.</p>
+          <p>Hacemos sitios web, SEO y campañas de Google Ads para negocios, y acompañamos a creadores que quieren vender sus cursos en Tiendup o Hotmart.</p>
+          <h2>Cómo trabajamos</h2>
+          <ul>
+            <li><strong>Trato directo.</strong> Sin intermediarios ni respuestas automáticas.</li>
+            <li><strong>Claridad.</strong> Presupuestos en pesos y explicaciones sin tecnicismos.</li>
+            <li><strong>A medida.</strong> Cada proyecto se arma para ese negocio, no sobre una plantilla.</li>
+            <li><strong>Lo tuyo es tuyo.</strong> Dominio, cuentas y contenidos quedan a tu nombre.</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Fotos de Nicolás y Martín: pendientes -->
+      <div class="grid content-start gap-6 sm:grid-cols-2 lg:col-span-5">
+        {SITE.founders.map((name) => (
+          <div class="card text-center">
+            <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 font-headline text-3xl font-black text-primary dark:bg-sky-300/10 dark:text-sky-300" aria-hidden="true">{name[0]}</div>
+            <p class="mt-4 font-headline text-lg font-bold">{name}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CallToAction />
+</Base>

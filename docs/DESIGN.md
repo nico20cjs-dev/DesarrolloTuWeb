@@ -3,7 +3,7 @@
 ### 1. Overview & Creative North Star
 The Creative North Star for this design system is **"The Precision Architect."** Inspired by the International Typographic Style (Swiss Design), this system rejects the generic "bubbly" web of the last decade in favor of mathematical rigor, objective clarity, and high-end editorial authority. 
 
-To elevate "DesarrolloTuWeb" from a standard agency to a boutique powerhouse, we move beyond simple minimalism. We embrace **intentional asymmetry** and **structural tension**. By utilizing a strict 0px radius (hard edges) and a sophisticated tonal hierarchy, we create a digital environment that feels engineered, not just "designed." The layout should feel like a premium architectural blueprint: spacious, authoritative, and impeccably organized.
+To elevate "Dupla Web" from a standard agency to a boutique powerhouse, we move beyond simple minimalism. We embrace **intentional asymmetry** and **structural tension**. By utilizing a strict 0px radius (hard edges) and a sophisticated tonal hierarchy, we create a digital environment that feels engineered, not just "designed." The layout should feel like a premium architectural blueprint: spacious, authoritative, and impeccably organized.
 
 ### 2. Colors: Tonal Depth & The "No-Line" Rule
 The palette is anchored by a high-contrast relationship between a pristine background and an "Electric Blue" that signifies technological pulse.
@@ -51,4 +51,4 @@ Since the roundedness scale is fixed at **0px**, we cannot rely on "softness" to
 *   **DON'T:** Use icons with different stroke weights. Use "Thin Line Icons" (1px or 1.5px stroke) exclusively to match the `outline` token's weight.
 *   **DO:** Ensure accessibility. The high-contrast `on_surface` (#191C1E) against `background` (#F7F9FB) must always maintain a ratio of at least 7:1 for headers.
 
-By following this system, the "DesarrolloTuWeb" interface will not just be another website; it will be a digital statement of intent—precise, personalized, and unapologetically modern.
+By following this system, the "Dupla Web" interface will not just be another website; it will be a digital statement of intent—precise, personalized, and unapologetically modern.

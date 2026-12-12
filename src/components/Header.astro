@@ -1,0 +1,68 @@
+---
+import { NAV, SITE } from '../config/site';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="sticky top-0 z-40 border-b border-line/50 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#051720]/90">
+  <nav class="container-page flex h-16 items-center justify-between gap-4 md:h-20" aria-label="Principal">
+    <a href="/" class="flex items-center gap-2 font-headline text-xl font-black tracking-tight md:text-2xl">
+      <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 lg:flex">
+      {NAV.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="font-headline text-sm font-bold uppercase tracking-tight text-slate-600 hover:text-ink aria-[current=page]:text-primary dark:text-slate-300 dark:hover:text-white dark:aria-[current=page]:text-sky-300"
+          >{item.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button type="button" id="theme-toggle" class="rounded-full p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Cambiar entre modo claro y oscuro">
+        <Icon name="moon" class="h-5 w-5 dark:hidden" />
+        <Icon name="sun" class="hidden h-5 w-5 dark:block" />
+      </button>
+      <a href="/contacto" class="btn-primary hidden px-5 py-2.5 text-xs sm:inline-flex">Pedí presupuesto</a>
+      <button type="button" id="menu-toggle" class="rounded-md p-2 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" class="h-6 w-6" />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-line/50 lg:hidden dark:border-slate-800">
+    <ul class="container-page flex flex-col py-2">
+      {NAV.map((item) => (
+        <li><a href={item.href} class="block py-3 font-headline font-bold uppercase tracking-tight">{item.label}</a></li>
+      ))}
+      <li class="py-3"><a href="/contacto" class="btn-primary w-full">Pedí presupuesto</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('mobile-menu');
+  const menuBtn = document.getElementById('menu-toggle');
+  menuBtn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
+      menu.classList.add('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+      menuBtn?.focus();
+    }
+  });
+
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  });
+</script>
