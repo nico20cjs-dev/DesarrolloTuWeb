@@ -11,6 +11,8 @@ export const SITE = {
   whatsappMessage: 'Hola, vengo desde la web y quiero hacer una consulta.',
   locale: 'es_AR',
   founders: ['Nicolás', 'Martín'],
+  // ID de medición de Google Analytics 4 (G-XXXXXXX). Vacío = sin Analytics ni aviso de cookies.
+  analyticsId: 'G-LM4WFNT5FH',
 } as const;
 
 export const whatsappUrl = (message: string = SITE.whatsappMessage) =>

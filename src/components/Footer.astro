@@ -26,6 +26,9 @@ const year = new Date().getFullYear();
   </div>
   <div class="container-page flex flex-col gap-2 border-t border-line/50 py-6 text-xs text-slate-500 sm:flex-row sm:justify-between dark:border-slate-800">
     <p>© {year} {SITE.name}</p>
-    <a class="hover:text-primary" href="/privacidad">Privacidad y términos</a>
+    <div class="flex gap-4">
+      {SITE.analyticsId && <button type="button" data-cookies-reabrir class="hover:text-primary">Preferencias de cookies</button>}
+      <a class="hover:text-primary" href="/privacidad">Privacidad y términos</a>
+    </div>
   </div>
 </footer>

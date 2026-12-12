@@ -4,6 +4,7 @@ import { SITE, whatsappUrl } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title: string;
@@ -79,5 +80,6 @@ const organization = {
     >
       <Icon name="whatsapp" class="h-8 w-8" />
     </a>
+    <CookieConsent />
   </body>
 </html>
