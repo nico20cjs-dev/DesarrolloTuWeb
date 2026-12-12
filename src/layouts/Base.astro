@@ -23,7 +23,8 @@ const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${ti
 // se quitan ".html" e "/index" para que la URL canónica sea la limpia.
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '');
 const canonical = new URL(cleanPath || '/', SITE.url).href;
-const ogImage = new URL('/og.png', SITE.url).href;
+// ?v= cambia cuando cambia la imagen, para que WhatsApp y redes no muestren la vieja guardada.
+const ogImage = new URL('/og.png?v=2', SITE.url).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -82,6 +83,7 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Dupla Web" />
     <meta name="twitter:card" content="summary_large_image" />
 
     {/* Único script en línea: aplica el tema antes de pintar la página para que no
