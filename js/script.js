@@ -117,50 +117,28 @@ function validarFormProyecto(event) {
     enviarFormProyecto(form);
 }
 
-function enviarFormProyecto(form) {
-    const formData = new FormData(form);
-    
-    fetch('backend/contact-handler.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert('¡Propuesta enviada! Te contactaremos pronto.');
-            form.reset();
-            cerrarModalProyecto();
-        } else {
-            alert('Error al enviar. Por favor intenta nuevamente.');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Error de conexión. Por favor intenta nuevamente.');
-    });
+// ===== ENVÍO POR MAIL (provisorio hasta tener el formulario serverless) =====
+const EMAIL_CONTACTO = 'info.desarrollotuweb@gmail.com';
+
+function abrirMail(asunto, lineas) {
+    const cuerpo = lineas.filter(Boolean).join('\n');
+    window.location.href = 'mailto:' + EMAIL_CONTACTO +
+        '?subject=' + encodeURIComponent(asunto) +
+        '&body=' + encodeURIComponent(cuerpo);
 }
 
-// ===== CONTACT FORM VALIDATION (Footer) =====
-document.addEventListener('DOMContentLoaded', function() {
-    // Contact form handler
-    const contactForm = document.querySelector('#contacto form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            validarFormContacto(this);
-        });
-    }
-    
-    // Button click handlers
-    document.querySelectorAll('button').forEach(button => {
-        const text = button.textContent.trim();
-        if (text === 'Empezá tu Proyecto') {
-            button.addEventListener('click', abrirModalProyecto);
-        } else if (text === 'Cotizar') {
-            button.addEventListener('click', abrirModalCotizar);
-        }
-    });
-});
+function enviarFormProyecto(form) {
+    const presupuesto = form.presupuesto.value;
+    abrirMail('Nuevo proyecto - ' + form.nombre.value.trim(), [
+        'Nombre: ' + form.nombre.value.trim(),
+        'Email: ' + form.email.value.trim(),
+        presupuesto ? 'Presupuesto: ' + presupuesto : '',
+        '',
+        form.descripcion.value.trim()
+    ]);
+    form.reset();
+    cerrarModalProyecto();
+}
 
 function validarFormContacto(form) {
     const nombre = form.nombre.value.trim();
@@ -199,29 +177,14 @@ function validarFormContacto(form) {
 }
 
 function enviarFormContacto(form) {
-    const formData = new FormData(form);
-    
-    fetch('backend/contact-handler.php', {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Form-Type': 'contact'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            mostrarExito(form, '¡Mensaje enviado! Te responderemos pronto.');
-            form.reset();
-            limpiarErroresFormulario(form);
-        } else {
-            alert('Error al enviar. Por favor intenta nuevamente.');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Error de conexión. Por favor intenta nuevamente.');
-    });
+    abrirMail('Consulta desde la web - ' + form.nombre.value.trim(), [
+        'Nombre: ' + form.nombre.value.trim(),
+        'Email: ' + form.email.value.trim(),
+        '',
+        form.message.value.trim()
+    ]);
+    form.reset();
+    limpiarErroresFormulario(form);
 }
 
 // ===== FORM VALIDATION WITH INLINE MESSAGES =====
@@ -260,7 +223,10 @@ function mostrarError(campo, mensaje) {
     
     const errorDiv = document.createElement('div');
     errorDiv.className = 'error-message text-red-500 text-xs mt-2 font-medium flex items-center gap-1';
-    errorDiv.innerHTML = '<span class="material-symbols-outlined text-sm">error</span> ' + mensaje;
+    const icono = document.createElement('span');
+    icono.className = 'material-symbols-outlined text-sm';
+    icono.textContent = 'error';
+    errorDiv.append(icono, ' ' + mensaje);
     campo.parentElement.appendChild(errorDiv);
 }
 
@@ -382,16 +348,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Button click handlers
-    document.querySelectorAll('button').forEach(button => {
-        const text = button.textContent.trim();
-        if (text === 'Empezá tu Proyecto') {
-            button.addEventListener('click', abrirModalProyecto);
-        } else if (text === 'Cotizar') {
-            button.addEventListener('click', abrirModalCotizar);
-        }
-    });
-
     // Intersection Observer for Navbar Links Active State
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".nav-link");

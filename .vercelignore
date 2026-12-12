@@ -1,0 +1,9 @@
+# Solo se publica el sitio: index.html, css/, js/, img/, robots.txt, sitemap.xml
+backend/
+logs/
+.vscode/
+.htaccess
+.gitattributes
+*.md
+*.php
+.env*
