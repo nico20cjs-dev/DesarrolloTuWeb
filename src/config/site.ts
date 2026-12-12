@@ -6,8 +6,8 @@ export const SITE = {
   tagline: 'Estudio digital: sitios web, SEO, Google Ads y cursos online',
   url: 'https://duplaweb.com.ar',
   email: 'info.duplaweb@gmail.com',
-  whatsappNumber: '5491131285865',
-  whatsappDisplay: '+54 9 11 3128-5865',
+  whatsappNumber: '5491160288712',
+  whatsappDisplay: '+54 9 11 6028-8712',
   whatsappMessage: 'Hola, vengo desde la web y quiero hacer una consulta.',
   locale: 'es_AR',
   // ID de medición de Google Analytics 4 (G-XXXXXXX). Vacío = sin Analytics ni aviso de cookies.
