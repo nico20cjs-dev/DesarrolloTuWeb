@@ -1,7 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import CallToAction from '../components/CallToAction.astro';
+import { Image } from 'astro:assets';
 import { SITE } from '../config/site';
+import fotoMartin from '../assets/img/Martin.jpg';
+
+// Fotos del equipo. Falta la de Nicolás: mientras tanto se muestra su inicial.
+const fotos: Record<string, ImageMetadata> = { 'Martín': fotoMartin };
 ---
 <Base title="Nosotros" description={`Somos ${SITE.founders.join(' y ')}: un estudio digital chico, con trato directo y trabajo a medida.`}>
   <section class="container-page py-16 md:py-24">
@@ -21,11 +26,16 @@ import { SITE } from '../config/site';
           </ul>
         </div>
       </div>
-      <!-- Fotos de Nicolás y Martín: pendientes -->
       <div class="grid content-start gap-6 sm:grid-cols-2 lg:col-span-5">
         {SITE.founders.map((name) => (
           <div class="card text-center">
-            <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 font-headline text-3xl font-black text-primary dark:bg-sky-300/10 dark:text-sky-300" aria-hidden="true">{name[0]}</div>
+            {fotos[name] ? (
+              <div class="mx-auto h-32 w-32 overflow-hidden rounded-full ring-4 ring-primary/15 dark:ring-sky-300/20">
+                <Image src={fotos[name]} alt={`Foto de ${name}`} widths={[128, 256]} sizes="128px" class="h-full w-full scale-105 object-cover" />
+              </div>
+            ) : (
+              <div class="mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-primary/10 font-headline text-4xl font-black text-primary dark:bg-sky-300/10 dark:text-sky-300" aria-hidden="true">{name[0]}</div>
+            )}
             <p class="mt-4 font-headline text-lg font-bold">{name}</p>
           </div>
         ))}

@@ -33,8 +33,8 @@ const reasons = [
         <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="btn-outline"><Icon name="whatsapp" class="h-5 w-5 text-whatsapp" /> Escribinos por WhatsApp</a>
       </div>
     </div>
-    <div class="relative lg:col-span-5">
-      <Image src={hero} alt="Puesto de trabajo con código en pantalla" widths={[400, 640, 800]} sizes="(min-width: 1024px) 40vw, 90vw" loading="eager" fetchpriority="high" class="aspect-square w-full rounded-lg object-cover" />
+    <div class="group relative lg:col-span-5">
+      <Image src={hero} alt="Puesto de trabajo con código en pantalla" widths={[400, 640, 800]} sizes="(min-width: 1024px) 40vw, 90vw" loading="eager" fetchpriority="high" class="aspect-square w-full rounded-lg object-cover opacity-80 grayscale transition-all duration-700 group-hover:opacity-100 group-hover:grayscale-0" />
       <div class="absolute -bottom-4 -right-4 -z-10 h-32 w-32 rounded-lg bg-primary" aria-hidden="true"></div>
     </div>
   </section>
