@@ -150,7 +150,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-bold uppercase tracking-wider transition-colors font-headline;
+  @apply inline-flex items-center justify-center gap-2 rounded-md sm:whitespace-nowrap px-6 py-3.5 text-sm font-bold uppercase tracking-wider transition-colors font-headline;
 }
 
 @utility btn-sm {

@@ -5,8 +5,8 @@ import { NAV, SERVICES, SITE, whatsappUrl } from '../config/site';
 const year = new Date().getFullYear();
 ---
 <footer class="section-alt border-t border-line/50 dark:border-slate-800">
-  <div class="container-page grid gap-10 py-14 md:grid-cols-4">
-    <div class="md:col-span-2">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="sm:col-span-2">
       <p class="text-2xl"><Logo /></p>
       <p class="muted mt-3 max-w-sm text-sm">{SITE.tagline}. Trabajamos con negocios y creadores de toda la Argentina.</p>
     </div>
@@ -20,12 +20,12 @@ const year = new Date().getFullYear();
       <h2 id="pie-contacto" class="heading-caps">Contacto</h2>
       <ul class="space-y-2 text-sm">
         <li><a class="link-hover" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp {SITE.whatsappDisplay}</a></li>
-        <li><a class="link-hover break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a class="link-hover break-words" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         {NAV.filter((n) => n.href !== '/contacto').map((n) => <li><a class="link-hover" href={n.href}>{n.label}</a></li>)}
       </ul>
     </nav>
   </div>
-  <div class="container-page text-subtle flex flex-col gap-2 border-t border-line/50 py-6 text-xs sm:flex-row sm:justify-between dark:border-slate-800">
+  <div class="container-page text-subtle flex flex-col gap-2 border-t border-line/50 py-6 text-xs sm:flex-row sm:pr-20 sm:justify-between dark:border-slate-800">
     <p>© {year} {SITE.name}</p>
     <div class="flex gap-4">
       {SITE.analyticsId && <button type="button" data-cookies-reabrir class="link-hover">Preferencias de cookies</button>}

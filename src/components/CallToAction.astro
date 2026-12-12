@@ -16,12 +16,12 @@ const {
 } = Astro.props;
 ---
 <section class="on-primary bg-primary text-white">
-  <div class="container-page flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
+  <div class="container-page flex flex-col items-stretch gap-6 py-16 md:flex-row md:items-center md:justify-between">
     <div class="max-w-xl">
       <h2 class="heading-2">{title}</h2>
       <p class="mt-3 text-lg text-white/85">{text}</p>
     </div>
-    <div class="flex flex-col gap-3 sm:flex-row">
+    <div class="flex flex-col gap-3 sm:flex-row sm:self-start md:self-auto">
       <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
         <Icon name="whatsapp" class="h-5 w-5" /> WhatsApp
       </a>

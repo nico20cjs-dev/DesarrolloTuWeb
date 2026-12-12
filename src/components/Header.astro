@@ -36,6 +36,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
   <nav id="mobile-menu" aria-label="Principal (celular)" class="hidden border-t border-line/50 lg:hidden dark:border-slate-800">
     <ul class="container-page flex flex-col py-2">
+      <li><a href="/" aria-current={path === '/' || path === '/index' ? 'page' : undefined} class="nav-link block py-3">Inicio</a></li>
       {NAV.map((item) => (
         <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link block py-3">{item.label}</a></li>
       ))}
