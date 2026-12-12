@@ -4,7 +4,7 @@ Sitio de Dupla Web (Nicolás y Martín), hecho con [Astro](https://astro.build) 
 
 - Producción: https://duplaweb.com.ar (Netlify; se publica solo con cada push a `main`)
 - Configuración de Netlify (build, cabeceras de seguridad): `netlify.toml`
-- Guía de diseño: `docs/DESIGN.md`
+- Logo y marca: `docs/marca/logo/` (abrí `vista.html` para ver todas las versiones)
 
 ## Trabajar en local
 
