@@ -24,3 +24,10 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# La dirección vieja de Netlify redirige al dominio propio
+[[redirects]]
+  from = "https://desarrollotuweb.netlify.app/*"
+  to = "https://duplaweb.com.ar/:splat"
+  status = 301
+  force = true
