@@ -1,0 +1,27 @@
+---
+// Opinión de un cliente: cita, foto redonda y a quién pertenece.
+import { Image } from 'astro:assets';
+import type { Testimonial } from '../config/projects';
+
+interface Props {
+  testimonial: Testimonial;
+  /** Proyecto del cliente, se muestra debajo del nombre. */
+  project: string;
+}
+const { testimonial, project } = Astro.props;
+---
+<figure class="card">
+  <blockquote class="text-lg leading-relaxed">
+    <p>“{testimonial.quote}”</p>
+  </blockquote>
+  <figcaption class="mt-6 flex items-center gap-4">
+    {testimonial.photo && (
+      /* alt vacío: el nombre ya figura al lado */
+      <Image src={testimonial.photo} alt="" widths={[56, 112]} sizes="56px" class="h-14 w-14 rounded-full object-cover" />
+    )}
+    <span>
+      <span class="block font-headline font-bold">{testimonial.author}</span>
+      <span class="muted block text-sm">{project}</span>
+    </span>
+  </figcaption>
+</figure>

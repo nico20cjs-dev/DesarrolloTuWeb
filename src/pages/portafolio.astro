@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
+import Testimonial from '../components/Testimonial.astro';
 import { PROJECTS } from '../config/projects';
 import { breadcrumb } from '../config/schema';
 ---
@@ -32,6 +33,7 @@ import { breadcrumb } from '../config/schema';
               {p.services.map((s) => <li class="chip">{s}</li>)}
             </ul>
             <a href={p.url} target="_blank" rel="noopener noreferrer" class="link-arrow mt-7">Visitar el sitio de {p.name} <Icon name="arrow" class="h-4 w-4" /></a>
+            {p.testimonial && <div class="mt-8"><Testimonial testimonial={p.testimonial} project={p.name} /></div>}
           </div>
         </article>
       ))}

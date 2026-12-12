@@ -4,9 +4,12 @@ import Base from '../layouts/Base.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import Testimonial from '../components/Testimonial.astro';
 import { SERVICES, SITE, whatsappUrl } from '../config/site';
 import { PROJECTS } from '../config/projects';
 import hero from '../assets/img/hero.png';
+
+const withTestimonial = PROJECTS.filter((p) => p.testimonial);
 
 const reasons = [
   { title: 'Trato directo', text: 'Hablás siempre con nosotros dos, que somos los que hacemos el trabajo. Sin intermediarios ni vueltas.' },
@@ -91,6 +94,16 @@ const reasons = [
       </div>
     </div>
   </section>
+
+  {withTestimonial.length > 0 && (
+    <section class="container-page section" aria-labelledby="opiniones-titulo">
+      <span class="eyebrow">Opiniones</span>
+      <h2 id="opiniones-titulo" class="heading-section max-w-2xl">Lo que dicen nuestros clientes</h2>
+      <div class:list={['mt-12 grid gap-6', withTestimonial.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl']}>
+        {withTestimonial.map((p) => p.testimonial && <Testimonial testimonial={p.testimonial} project={p.name} />)}
+      </div>
+    </section>
+  )}
 
   <CallToAction />
 </Base>
