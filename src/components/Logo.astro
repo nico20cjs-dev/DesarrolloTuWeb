@@ -1,5 +1,6 @@
 ---
-// Logo de Dupla Web: dos corchetes enfrentados (< >) + "dupla web".
+// Logo de Dupla Web: dos corchetes enfrentados (< >) con su muesca + "dupla web".
+// La forma sale de docs/marca/logo/icono.svg.
 // Los colores se adaptan solos al modo oscuro. Versiones sueltas en docs/marca/logo/.
 interface Props {
   class?: string;
@@ -8,9 +9,15 @@ interface Props {
 const { class: className = '', iconClass = 'h-8 w-8' } = Astro.props;
 ---
 <span class:list={['inline-flex items-center gap-2 font-headline font-extrabold lowercase tracking-tight', className]}>
-  <svg viewBox="0 0 64 64" class={iconClass} aria-hidden="true" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M23 14 L6 32 L23 50" class="stroke-primary dark:stroke-[#4fb3e8]" />
-    <path d="M41 14 L58 32 L41 50" class="stroke-ink dark:stroke-white" />
+  <svg viewBox="0 0 64 64" class={iconClass} aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    <g class="fill-primary stroke-primary dark:fill-[#4fb3e8] dark:stroke-[#4fb3e8]">
+      <path d="M25 16 L4 32 L25 48" fill="none" stroke-width="9" />
+      <path d="M15.81 36.1 L20.04 34.04 L20.94 34.54 L20.58 39.73 L15.83 41.01Z" stroke-width="1.6" />
+    </g>
+    <g class="fill-ink stroke-ink dark:fill-white dark:stroke-white">
+      <path d="M39 16 L60 32 L39 48" fill="none" stroke-width="9" />
+      <path d="M48.19 27.9 L43.96 29.96 L43.06 29.46 L43.42 24.27 L48.17 22.99Z" stroke-width="1.6" />
+    </g>
   </svg>
   <span>dupla web</span>
 </span>
