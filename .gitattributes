@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Todos los archivos de texto con finales de línea LF (Linux), en cualquier
+# sistema. Así el sitio compila igual en Windows y en Netlify, y el hash del
+# script del tema en la CSP coincide en los dos lados.
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.pdf binary
