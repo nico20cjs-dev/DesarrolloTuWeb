@@ -52,3 +52,5 @@ jobs:
         with:
           configPath: ./lighthouserc.json
           temporaryPublicStorage: false
+          # Guarda los informes completos como artefacto del run, para ver el detalle si algo falla.
+          uploadArtifacts: true
