@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
 import { SERVICES, SITE, whatsappUrl } from '../config/site';
+import { PROJECTS } from '../config/projects';
 import hero from '../assets/img/hero.png';
-import mensajes from '../assets/img/mensajes-con-alas.png';
-import verSalud from '../assets/img/ver-salud.png';
 
 const reasons = [
   { title: 'Trato directo', text: 'Hablás siempre con nosotros dos, que somos los que hacemos el trabajo. Sin intermediarios ni vueltas.' },
@@ -19,76 +19,75 @@ const reasons = [
   title={SITE.name}
   description="Estudio digital argentino: diseñamos sitios web rápidos y seguros, hacemos SEO y Google Ads, y te asesoramos para vender tu curso en Tiendup o Hotmart."
 >
-  <section class="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12">
+  <section class="container-page section grid items-center gap-12 lg:grid-cols-12">
     <div class="lg:col-span-7">
       <span class="eyebrow">Estudio digital en Argentina</span>
       <h1 class="text-4xl font-extrabold leading-[1.1] md:text-6xl">
-        Tu negocio en internet, <span class="font-light italic text-slate-500 dark:text-slate-400">bien hecho y fácil de encontrar.</span>
+        Tu negocio en internet, <span class="text-subtle font-light italic">bien hecho y fácil de encontrar.</span>
       </h1>
       <p class="muted mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
         Hacemos sitios web, SEO y campañas de Google Ads, y te acompañamos a lanzar tu curso online en Tiendup o Hotmart.
       </p>
       <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-        <a href="/contacto" class="btn-primary">Solicitar presupuesto</a>
+        <a href="/contacto" class="btn-primary">Pedí presupuesto</a>
         <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="btn-outline"><Icon name="whatsapp" class="h-5 w-5 text-whatsapp" /> Escribinos por WhatsApp</a>
       </div>
     </div>
     <div class="group relative lg:col-span-5">
-      <Image src={hero} alt="Puesto de trabajo con código en pantalla" widths={[400, 640, 800]} sizes="(min-width: 1024px) 40vw, 90vw" loading="eager" fetchpriority="high" class="aspect-square w-full rounded-lg object-cover opacity-80 grayscale transition-all duration-700 group-hover:opacity-100 group-hover:grayscale-0" />
+      <Image
+        src={hero}
+        alt="Puesto de trabajo con código en pantalla"
+        widths={[400, 640, 800]}
+        sizes="(min-width: 1024px) 40vw, 90vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-square w-full rounded-lg object-cover opacity-80 grayscale transition-[filter,opacity] duration-700 group-hover:opacity-100 group-hover:grayscale-0"
+      />
       <div class="absolute -bottom-4 -right-4 -z-10 h-32 w-32 rounded-lg bg-primary" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="bg-surface-low py-16 md:py-24 dark:bg-[#03111a]" aria-labelledby="servicios-titulo">
+  <section class="section section-alt" aria-labelledby="servicios-titulo">
     <div class="container-page">
       <span class="eyebrow">Servicios</span>
-      <h2 id="servicios-titulo" class="max-w-2xl text-3xl font-extrabold md:text-5xl">Todo lo que necesitás para vender online</h2>
+      <h2 id="servicios-titulo" class="heading-section max-w-2xl">Todo lo que necesitás para vender online</h2>
       <div class="mt-12 grid gap-6 md:grid-cols-2">
-        {SERVICES.map((s) => (
-          <a href={`/servicios/${s.slug}`} class="card group transition-colors hover:border-primary">
-            <Icon name={s.icon} class="h-10 w-10 text-primary dark:text-sky-300" />
-            <h3 class="mt-6 text-2xl font-bold">{s.title}</h3>
-            <p class="muted mt-3 leading-relaxed">{s.short}</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary dark:text-sky-300">Ver más <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-          </a>
-        ))}
+        {SERVICES.map((s) => <ServiceCard service={s} />)}
       </div>
     </div>
   </section>
 
-  <section class="container-page py-16 md:py-24" aria-labelledby="porque-titulo">
+  <section class="container-page section" aria-labelledby="porque-titulo">
     <span class="eyebrow">Por qué nosotros</span>
-    <h2 id="porque-titulo" class="max-w-2xl text-3xl font-extrabold md:text-5xl">No somos una fábrica de sitios: somos dos, y nos ocupamos.</h2>
-    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <h2 id="porque-titulo" class="heading-section max-w-2xl">No somos una fábrica de sitios: somos dos, y nos ocupamos.</h2>
+    <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {reasons.map((r) => (
-        <div class="border-t-2 border-primary pt-5">
+        <li class="border-t-2 border-primary pt-5">
           <h3 class="text-lg font-bold">{r.title}</h3>
           <p class="muted mt-2 text-sm leading-relaxed">{r.text}</p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
-  <section class="bg-surface-low py-16 md:py-24 dark:bg-[#03111a]" aria-labelledby="portafolio-titulo">
+  <section class="section section-alt" aria-labelledby="portafolio-titulo">
     <div class="container-page">
       <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span class="eyebrow">Portafolio</span>
-          <h2 id="portafolio-titulo" class="text-3xl font-extrabold md:text-5xl">Trabajos recientes</h2>
+          <h2 id="portafolio-titulo" class="heading-section">Trabajos recientes</h2>
         </div>
-        <a href="/portafolio" class="inline-flex items-center gap-2 font-bold text-primary dark:text-sky-300">Ver todos <Icon name="arrow" class="h-4 w-4" /></a>
+        <a href="/portafolio" class="link-arrow">Ver todos <Icon name="arrow" class="h-4 w-4" /></a>
       </div>
       <div class="mt-12 grid gap-8 md:grid-cols-2">
-        <a href="/portafolio#mensajes-con-alas" class="group block">
-          <Image src={mensajes} alt="Página de inicio del sitio Mensajes con Alas" widths={[480, 800]} sizes="(min-width: 768px) 45vw, 90vw" class="aspect-video w-full rounded-lg object-cover object-top" />
-          <h3 class="mt-4 text-xl font-bold group-hover:text-primary">Mensajes con Alas</h3>
-          <p class="muted text-sm">Sitio institucional · Bienestar y desarrollo personal</p>
-        </a>
-        <a href="/portafolio#ver-salud" class="group block">
-          <Image src={verSalud} alt="Página de inicio del sitio Ver Salud" widths={[480, 800]} sizes="(min-width: 768px) 45vw, 90vw" class="aspect-video w-full rounded-lg object-cover object-top" />
-          <h3 class="mt-4 text-xl font-bold group-hover:text-primary">Ver Salud</h3>
-          <p class="muted text-sm">Sitio + Google Ads · Salud domiciliaria</p>
-        </a>
+        {PROJECTS.slice(0, 2).map((p) => (
+          <a href={`/portafolio#${p.id}`} class="group block">
+            {/* alt vacío: el nombre del proyecto ya está en el título del link */}
+            <Image src={p.image} alt="" widths={[480, 800]} sizes="(min-width: 768px) 45vw, 90vw" class="aspect-video w-full rounded-lg object-cover object-top" />
+            <h3 class="mt-4 text-xl font-bold group-hover:text-primary dark:group-hover:text-sky-300">{p.name}</h3>
+            <p class="muted text-sm">{p.summary}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>

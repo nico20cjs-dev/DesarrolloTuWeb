@@ -33,7 +33,11 @@ async function rutaInternaExiste(ruta) {
   return (await existe(base)) || (await existe(`${base}.html`)) || (await existe(join(base, 'index.html')));
 }
 
-const atributo = (etiqueta, nombre) => etiqueta.match(new RegExp(`\\s${nombre}="([^"]*)"`, 'i'))?.[1];
+// Devuelve el valor del atributo, '' si está sin valor (alt a secas) o undefined si no está.
+const atributo = (etiqueta, nombre) => {
+  const m = etiqueta.match(new RegExp(`\\s${nombre}(?:="([^"]*)")?(?=[\\s/>]|$)`, 'i'));
+  return m ? (m[1] ?? '') : undefined;
+};
 
 for (const archivo of await listarHtml(DIST)) {
   const html = await readFile(archivo, 'utf8');

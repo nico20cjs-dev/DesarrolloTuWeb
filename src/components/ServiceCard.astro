@@ -1,0 +1,18 @@
+---
+// Tarjeta de un servicio, con link a su página. Se usa en la portada (h3) y en
+// /servicios (h2), por eso el nivel del título es configurable.
+import Icon from './Icon.astro';
+import type { Service } from '../config/site';
+
+interface Props {
+  service: Service;
+  headingLevel?: 'h2' | 'h3';
+}
+const { service, headingLevel: Heading = 'h3' } = Astro.props;
+---
+<a href={`/servicios/${service.slug}`} class="card group transition-colors hover:border-primary dark:hover:border-sky-300">
+  <Icon name={service.icon} class="h-10 w-10 text-accent" />
+  <Heading class="mt-6 text-2xl font-bold">{service.title}</Heading>
+  <p class="muted mt-3 leading-relaxed">{service.short}</p>
+  <span class="link-arrow mt-6 text-sm">Ver más <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+</a>

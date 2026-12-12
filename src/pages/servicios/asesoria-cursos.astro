@@ -1,7 +1,7 @@
 ---
 import ServicePage from '../../layouts/ServicePage.astro';
-import { SERVICES } from '../../config/site';
-const service = SERVICES.find((s) => s.slug === 'asesoria-cursos')!;
+import { getService } from '../../config/site';
+const service = getService('asesoria-cursos');
 ---
 <ServicePage
   service={service}
@@ -28,7 +28,49 @@ const service = SERVICES.find((s) => s.slug === 'asesoria-cursos')!;
     { q: '¿Ustedes son parte de Tiendup o Hotmart?', a: 'No. Somos una asesoría independiente: trabajamos con esas plataformas pero no pertenecemos a ellas. Tu cuenta queda siempre a tu nombre.' },
     { q: '¿Qué plataforma me conviene?', a: 'Depende de dónde estén tus alumnos, cómo querés cobrar y qué tipo de curso tenés. Lo vemos en la primera charla.' },
     { q: '¿Graban o editan los videos?', a: 'No producimos los videos: vos aportás el contenido y nosotros nos ocupamos de organizarlo, cargarlo y dejar todo listo para vender.' },
+    { q: '¿Cuánto cuesta la plataforma?', a: 'Se paga aparte, directo a la plataforma, y la cuenta queda a tu nombre. A diciembre de 2026, Tiendup arranca en USD 16 por mes sin comisión por venta, y Hotmart no tiene mensualidad pero cobra una comisión por cada venta (9,9 % más un cargo fijo). Te ayudamos a elegir según tu caso.' },
+    { q: '¿Puedo vender a otros países?', a: 'Sí. Las dos plataformas cobran a compradores del exterior; antes de lanzar confirmamos con el soporte qué medios de pago quedan habilitados en tu plan.' },
   ]}
+  plans={[
+    {
+      name: 'Puesta en marcha',
+      price: 190000,
+      period: 'pago único',
+      features: [
+        'Alta de la tienda y conexión de tu dominio',
+        'Plantilla personalizada con tu marca',
+        'Configuración de los medios de pago',
+        'Estructura y carga del primer curso',
+        'Prueba de compra de punta a punta',
+      ],
+    },
+    {
+      name: 'Gestión mensual: lanzamiento',
+      price: 65000,
+      period: 'por mes',
+      note: 'Los primeros 3 meses, mientras arrancan las ventas.',
+      features: [
+        'Carga de un curso por mes: hasta 8 videos, textos y un PDF',
+        'Organización en módulos y orden de publicación',
+        'Control de calidad antes de publicar',
+        'Reporte mensual de lo publicado',
+      ],
+    },
+    {
+      name: 'Gestión mensual',
+      price: 85000,
+      period: 'por mes',
+      note: 'Desde el cuarto mes. Mismo alcance que el de lanzamiento.',
+      features: [
+        'Carga de un curso por mes: hasta 8 videos, textos y un PDF',
+        'Organización en módulos y orden de publicación',
+        'Control de calidad antes de publicar',
+        'Reporte mensual de lo publicado',
+      ],
+    },
+  ]}
+  plansNote="Valores de diciembre de 2026, que revisamos cada 6 meses. La suscripción a la plataforma se paga aparte. No incluye grabar ni editar los videos ni escribir los textos: ese contenido lo entregás vos."
+
 >
-  <p class="mt-4 text-sm text-slate-500">Asesoría independiente. Tiendup y Hotmart son marcas de sus respectivos dueños.</p>
+  <p class="text-subtle mt-4 text-sm">Asesoría independiente. Tiendup y Hotmart son marcas de sus respectivos dueños.</p>
 </ServicePage>

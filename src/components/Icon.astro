@@ -1,7 +1,9 @@
 ---
 // Íconos SVG en línea: sin fuentes de íconos externas.
+import type { IconName } from '../config/site';
+
 interface Props {
-  name: 'code' | 'search' | 'ads' | 'course' | 'whatsapp' | 'mail' | 'menu' | 'sun' | 'moon' | 'check' | 'arrow';
+  name: IconName;
   class?: string;
 }
 const { name, class: className = 'h-6 w-6' } = Astro.props;

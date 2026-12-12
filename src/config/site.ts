@@ -10,7 +10,6 @@ export const SITE = {
   whatsappDisplay: '+54 9 11 3128-5865',
   whatsappMessage: 'Hola, vengo desde la web y quiero hacer una consulta.',
   locale: 'es_AR',
-  founders: ['Nicolás', 'Martín'],
   // ID de medición de Google Analytics 4 (G-XXXXXXX). Vacío = sin Analytics ni aviso de cookies.
   analyticsId: 'G-LM4WFNT5FH',
 } as const;
@@ -25,14 +24,17 @@ export const NAV = [
   { href: '/contacto', label: 'Contacto' },
 ] as const;
 
+/** Nombres de los íconos disponibles en components/Icon.astro. */
+export type IconName = 'code' | 'search' | 'ads' | 'course' | 'whatsapp' | 'mail' | 'menu' | 'sun' | 'moon' | 'check' | 'arrow';
+
 export type Service = {
   slug: string;
   title: string;
   short: string;
-  icon: 'code' | 'search' | 'ads' | 'course';
+  icon: IconName;
 };
 
-export const SERVICES: Service[] = [
+export const SERVICES = [
   {
     slug: 'desarrollo-web',
     title: 'Desarrollo web',
@@ -57,4 +59,13 @@ export const SERVICES: Service[] = [
     short: 'Te ayudamos a armar y vender tu curso en Tiendup o Hotmart.',
     icon: 'course',
   },
-];
+] as const satisfies readonly Service[];
+
+export type ServiceSlug = (typeof SERVICES)[number]['slug'];
+
+/** Devuelve un servicio por su slug; si no existe, la compilación falla. */
+export function getService(slug: ServiceSlug): Service {
+  const service = SERVICES.find((s) => s.slug === slug);
+  if (!service) throw new Error(`Servicio inexistente: ${slug}`);
+  return service;
+}

@@ -1,68 +1,78 @@
 ---
 import Logo from './Logo.astro';
-import { NAV, SITE } from '../config/site';
 import Icon from './Icon.astro';
+import { NAV, SITE } from '../config/site';
+
 const path = Astro.url.pathname.replace(/\.html$/, '');
-const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
-<header class="sticky top-0 z-40 border-b border-line/50 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#051720]/90">
-  <nav class="container-page flex h-16 items-center justify-between gap-4 md:h-20" aria-label="Principal">
+<header class="sticky top-0 z-40 border-b border-line/50 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-night/90">
+  <div class="container-page flex h-16 items-center justify-between gap-4 md:h-20">
     <a href="/" class="text-xl md:text-2xl" aria-label={`${SITE.name}, inicio`}>
       <Logo iconClass="h-7 w-7 md:h-8 md:w-8" />
     </a>
 
-    <ul class="hidden items-center gap-8 lg:flex">
-      {NAV.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            aria-current={isActive(item.href) ? 'page' : undefined}
-            class="font-headline text-sm font-bold uppercase tracking-tight text-slate-600 hover:text-ink aria-[current=page]:text-primary dark:text-slate-300 dark:hover:text-white dark:aria-[current=page]:text-sky-300"
-          >{item.label}</a>
-        </li>
-      ))}
-    </ul>
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link text-sm text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <div class="flex items-center gap-2">
-      <button type="button" id="theme-toggle" class="rounded-full p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Cambiar entre modo claro y oscuro">
+      <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Modo oscuro" class="rounded-full p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
         <Icon name="moon" class="h-5 w-5 dark:hidden" />
         <Icon name="sun" class="hidden h-5 w-5 dark:block" />
       </button>
-      <a href="/contacto" class="btn-primary hidden px-5 py-2.5 text-xs sm:inline-flex">Pedí presupuesto</a>
-      <button type="button" id="menu-toggle" class="rounded-md p-2 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <a href="/contacto" class="btn-primary btn-sm hidden sm:inline-flex">Pedí presupuesto</a>
+      <button type="button" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="rounded-md p-2 lg:hidden">
         <Icon name="menu" class="h-6 w-6" />
       </button>
     </div>
-  </nav>
+  </div>
 
-  <div id="mobile-menu" class="hidden border-t border-line/50 lg:hidden dark:border-slate-800">
+  <nav id="mobile-menu" aria-label="Principal (celular)" class="hidden border-t border-line/50 lg:hidden dark:border-slate-800">
     <ul class="container-page flex flex-col py-2">
       {NAV.map((item) => (
-        <li><a href={item.href} class="block py-3 font-headline font-bold uppercase tracking-tight">{item.label}</a></li>
+        <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link block py-3">{item.label}</a></li>
       ))}
       <li class="py-3"><a href="/contacto" class="btn-primary w-full">Pedí presupuesto</a></li>
     </ul>
-  </div>
+  </nav>
 </header>
 
 <script>
   const menu = document.getElementById('mobile-menu');
   const menuBtn = document.getElementById('menu-toggle');
-  menuBtn?.addEventListener('click', () => {
-    const open = menu?.classList.toggle('hidden') === false;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  });
+
+  function setMenu(open: boolean) {
+    menu?.classList.toggle('hidden', !open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+    menuBtn?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  menuBtn?.addEventListener('click', () => setMenu(menu?.classList.contains('hidden') ?? false));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
-      menu.classList.add('hidden');
-      menuBtn?.setAttribute('aria-expanded', 'false');
+      setMenu(false);
       menuBtn?.focus();
     }
   });
 
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    const dark = document.documentElement.classList.toggle('dark');
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  // Botón de tema: aria-pressed indica si el modo oscuro está activo.
+  const themeBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  themeBtn?.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  themeBtn?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      // Sin acceso a localStorage (modo privado): el tema vale solo para esta visita.
+    }
   });
 </script>

@@ -1,21 +1,13 @@
 ---
 // Formulario gestionado por Netlify Forms: Netlify detecta el atributo
-// data-netlify al publicar y guarda los envíos (y avisa por mail).
-// El campo "empresa_web" es un honeypot: los robots lo completan y se descartan.
+// data-netlify al publicar, guarda los envíos y avisa por mail.
+// El campo "empresa_web" es una trampa para robots (honeypot): las personas no
+// lo ven; si llega completo, Netlify descarta el envío.
+// Si se llega con ?servicio=<slug> (desde una página de servicio), el script de
+// abajo preselecciona esa opción.
 import { SERVICES } from '../config/site';
-interface Props { servicio?: string }
-const { servicio = '' } = Astro.props;
-const field = 'w-full rounded-md border border-line bg-white px-4 py-3 text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
-const label = 'mb-2 block text-sm font-semibold';
 ---
-<form
-  name="contacto"
-  method="POST"
-  action="/gracias"
-  data-netlify="true"
-  netlify-honeypot="empresa_web"
-  class="space-y-5"
->
+<form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="empresa_web" class="space-y-5">
   <input type="hidden" name="form-name" value="contacto" />
   <p class="hidden" aria-hidden="true">
     <label>No completar: <input name="empresa_web" tabindex="-1" autocomplete="off" /></label>
@@ -23,37 +15,44 @@ const label = 'mb-2 block text-sm font-semibold';
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="cf-nombre" class={label}>Nombre</label>
-      <input id="cf-nombre" name="nombre" type="text" required minlength="2" maxlength="100" autocomplete="name" class={field} />
+      <label for="cf-nombre" class="form-label">Nombre</label>
+      <input id="cf-nombre" name="nombre" type="text" required minlength="2" maxlength="100" autocomplete="name" class="form-field" />
     </div>
     <div>
-      <label for="cf-email" class={label}>Email</label>
-      <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email" class={field} />
+      <label for="cf-email" class="form-label">Email</label>
+      <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email" class="form-field" />
     </div>
   </div>
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="cf-telefono" class={label}>WhatsApp o teléfono <span class="font-normal text-slate-500">(opcional)</span></label>
-      <input id="cf-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" class={field} />
+      <label for="cf-telefono" class="form-label">WhatsApp o teléfono <span class="text-subtle font-normal">(opcional)</span></label>
+      <input id="cf-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" class="form-field" />
     </div>
     <div>
-      <label for="cf-servicio" class={label}>¿Qué necesitás?</label>
-      <select id="cf-servicio" name="servicio" class={field}>
+      <label for="cf-servicio" class="form-label">¿Qué necesitás?</label>
+      <select id="cf-servicio" name="servicio" class="form-field">
         <option value="">Elegí una opción</option>
-        {SERVICES.map((s) => <option value={s.title} selected={s.slug === servicio}>{s.title}</option>)}
+        {SERVICES.map((s) => <option value={s.title} data-slug={s.slug}>{s.title}</option>)}
         <option value="Otro">Otra cosa</option>
       </select>
     </div>
   </div>
 
   <div>
-    <label for="cf-mensaje" class={label}>Contanos tu proyecto</label>
-    <textarea id="cf-mensaje" name="mensaje" rows="5" required minlength="10" maxlength="5000" class={field}
+    <label for="cf-mensaje" class="form-label">Contanos tu proyecto</label>
+    <textarea id="cf-mensaje" name="mensaje" rows="5" required minlength="10" maxlength="5000" class="form-field"
       placeholder="Qué querés lograr, para cuándo, y si ya tenés sitio o curso."></textarea>
   </div>
 
-  <p class="text-xs text-slate-500">Usamos tus datos solo para responderte. <a class="underline" href="/privacidad">Política de privacidad</a>.</p>
+  <p class="text-subtle text-xs">Usamos tus datos solo para responderte. <a class="underline" href="/privacidad">Política de privacidad</a>.</p>
 
   <button type="submit" class="btn-primary w-full sm:w-auto">Enviar consulta</button>
 </form>
+
+<script>
+  const slug = new URLSearchParams(location.search).get('servicio');
+  const select = document.getElementById('cf-servicio') as HTMLSelectElement | null;
+  const option = select && slug ? Array.from(select.options).find((o) => o.dataset.slug === slug) : undefined;
+  if (option) option.selected = true;
+</script>

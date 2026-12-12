@@ -5,20 +5,20 @@ import Icon from '../components/Icon.astro';
 import { SITE, whatsappUrl } from '../config/site';
 ---
 <Base title="Contacto" description="Escribinos por WhatsApp o completá el formulario y te pasamos un presupuesto en pesos, sin compromiso.">
-  <section class="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-12">
+  <section class="container-page section grid gap-12 lg:grid-cols-12">
     <div class="lg:col-span-5">
       <span class="eyebrow">Contacto</span>
-      <h1 class="text-4xl font-extrabold leading-tight md:text-5xl">Contanos qué necesitás</h1>
+      <h1 class="heading-1">Contanos qué necesitás</h1>
       <p class="muted mt-6 text-lg leading-relaxed">Te respondemos nosotros mismos con un presupuesto en pesos, sin compromiso. Si preferís, escribinos directo por WhatsApp.</p>
       <ul class="mt-10 space-y-5">
         <li>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 font-bold hover:text-primary">
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="link-hover flex items-center gap-3 font-bold">
             <Icon name="whatsapp" class="h-6 w-6 text-whatsapp" /> {SITE.whatsappDisplay}
           </a>
         </li>
         <li>
-          <a href={`mailto:${SITE.email}`} class="flex items-center gap-3 font-bold hover:text-primary">
-            <Icon name="mail" class="h-6 w-6 shrink-0 text-primary dark:text-sky-300" /> <span class="break-all">{SITE.email}</span>
+          <a href={`mailto:${SITE.email}`} class="link-hover flex items-center gap-3 font-bold">
+            <Icon name="mail" class="text-accent h-6 w-6 shrink-0" /> <span class="break-all">{SITE.email}</span>
           </a>
         </li>
       </ul>
@@ -28,16 +28,3 @@ import { SITE, whatsappUrl } from '../config/site';
     </div>
   </section>
 </Base>
-
-<script>
-  // Si se llega desde una página de servicio (?servicio=seo), lo preselecciona.
-  const slug = new URLSearchParams(location.search).get('servicio');
-  const select = document.getElementById('cf-servicio') as HTMLSelectElement | null;
-  const names: Record<string, string> = {
-    'desarrollo-web': 'Desarrollo web',
-    seo: 'SEO',
-    'google-ads': 'Google Ads',
-    'asesoria-cursos': 'Asesoría de cursos online',
-  };
-  if (slug && select && names[slug]) select.value = names[slug];
-</script>

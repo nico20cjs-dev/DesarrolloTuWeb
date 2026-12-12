@@ -4,6 +4,18 @@ import Base from './Base.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, whatsappUrl, type Service } from '../config/site';
+import { ORGANIZATION_ID, breadcrumb } from '../config/schema';
+
+export type Plan = {
+  name: string;
+  /** Precio en pesos argentinos, sin decimales. */
+  price: number;
+  /** Cada cuánto se paga: "pago único", "por mes"… */
+  period: string;
+  /** Aclaración debajo del precio (opcional). */
+  note?: string;
+  features: string[];
+};
 
 interface Props {
   service: Service;
@@ -14,61 +26,101 @@ interface Props {
   steps: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
   whatsappMessage: string;
+  plans?: Plan[];
+  /** Texto debajo de los paquetes (qué no incluye, cómo se ajustan, etc.). */
+  plansNote?: string;
 }
-const { service, description, headline, intro, includes, steps, faqs, whatsappMessage } = Astro.props;
+const { service, description, headline, intro, includes, steps, faqs, whatsappMessage, plans = [], plansNote } = Astro.props;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      name: service.title,
-      description,
-      areaServed: 'AR',
-      provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.url },
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    },
-  ],
-};
+const path = `/servicios/${service.slug}`;
+const ars = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+
+const schema = [
+  {
+    '@type': 'Service',
+    name: service.title,
+    description,
+    url: new URL(path, SITE.url).href,
+    areaServed: { '@type': 'Country', name: 'Argentina' },
+    provider: { '@id': ORGANIZATION_ID },
+    ...(plans.length > 0 && {
+      offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'ARS' })),
+    }),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  breadcrumb([
+    { name: 'Servicios', path: '/servicios' },
+    { name: service.title, path },
+  ]),
+];
 ---
-<Base title={service.title} description={description} jsonLd={jsonLd}>
-  <section class="container-page py-16 md:py-24">
-    <nav aria-label="Ruta" class="mb-8 text-sm text-slate-500">
-      <a href="/servicios" class="hover:text-primary">Servicios</a> <span aria-hidden="true">/</span> <span>{service.title}</span>
+<Base title={service.title} description={description} schema={schema}>
+  <section class="container-page section">
+    <nav aria-label="Ruta de navegación" class="text-subtle mb-8 text-sm">
+      <ol class="flex flex-wrap gap-2">
+        <li><a href="/servicios" class="link-hover">Servicios</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page">{service.title}</span></li>
+      </ol>
     </nav>
     <div class="grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <span class="eyebrow">{service.title}</span>
-        <h1 class="text-4xl font-extrabold leading-tight md:text-5xl">{headline}</h1>
+        <h1 class="heading-1">{headline}</h1>
         <p class="muted mt-6 text-lg leading-relaxed">{intro}</p>
         <slot />
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer" class="btn-whatsapp"><Icon name="whatsapp" class="h-5 w-5" /> Consultar por WhatsApp</a>
-          <a href={`/contacto?servicio=${service.slug}`} class="btn-outline">Solicitar presupuesto</a>
+          <a href={`/contacto?servicio=${service.slug}`} class="btn-outline">Pedí presupuesto</a>
         </div>
       </div>
-      <aside class="card lg:col-span-5">
-        <h2 class="text-xl font-bold">Qué incluye</h2>
+      <aside class="card lg:col-span-5" aria-labelledby="incluye-titulo">
+        <h2 id="incluye-titulo" class="text-xl font-bold">Qué incluye</h2>
         <ul class="mt-5 space-y-3">
           {includes.map((item) => (
-            <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-primary dark:text-sky-300" /><span class="muted">{item}</span></li>
+            <li class="flex gap-3"><Icon name="check" class="text-accent mt-0.5 h-5 w-5 shrink-0" /><span class="muted">{item}</span></li>
           ))}
         </ul>
       </aside>
     </div>
   </section>
 
-  <section class="bg-surface-low py-16 md:py-20 dark:bg-[#03111a]">
+  {plans.length > 0 && (
+    <section class="container-page section pt-0 md:pt-0" aria-labelledby="paquetes-titulo">
+      <span class="eyebrow">Paquetes</span>
+      <h2 id="paquetes-titulo" class="heading-2">Cuánto cuesta</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {plans.map((p) => (
+          <li class="card flex flex-col">
+            <h3 class="text-lg font-bold">{p.name}</h3>
+            <p class="mt-4">
+              <span class="font-headline text-3xl font-extrabold">{ars.format(p.price)}</span>
+              <span class="muted text-sm"> {p.period}</span>
+            </p>
+            {p.note && <p class="text-subtle mt-1 text-sm">{p.note}</p>}
+            <ul class="mt-6 space-y-3">
+              {p.features.map((f) => (
+                <li class="flex gap-3 text-sm"><Icon name="check" class="text-accent mt-0.5 h-4 w-4 shrink-0" /><span class="muted">{f}</span></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      {plansNote && <p class="text-subtle mt-6 max-w-3xl text-sm">{plansNote}</p>}
+    </section>
+  )}
+
+  <section class="section section-alt" aria-labelledby="pasos-titulo">
     <div class="container-page">
       <span class="eyebrow">Cómo trabajamos</span>
-      <h2 class="text-3xl font-extrabold md:text-4xl">Paso a paso</h2>
+      <h2 id="pasos-titulo" class="heading-2">Paso a paso</h2>
       <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((s, i) => (
           <li class="card">
-            <span class="font-headline text-3xl font-black text-primary/30 dark:text-sky-300/40">{String(i + 1).padStart(2, '0')}</span>
+            <span class="font-headline text-3xl font-black text-primary/30 dark:text-sky-300/40" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="mt-3 text-lg font-bold">{s.title}</h3>
             <p class="muted mt-2 text-sm leading-relaxed">{s.text}</p>
           </li>
@@ -77,15 +129,15 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="container-page py-16 md:py-20">
+  <section class="container-page section" aria-labelledby="preguntas-titulo">
     <span class="eyebrow">Preguntas frecuentes</span>
-    <h2 class="text-3xl font-extrabold md:text-4xl">Lo que más nos preguntan</h2>
+    <h2 id="preguntas-titulo" class="heading-2">Lo que más nos preguntan</h2>
     <div class="mt-8 divide-y divide-line/60 border-y border-line/60 dark:divide-slate-700 dark:border-slate-700">
       {faqs.map((f) => (
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-headline text-lg font-bold">
+          <summary class="faq-summary">
             {f.q}
-            <span class="text-2xl text-primary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            <span class="text-accent text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
           <p class="muted mt-3 leading-relaxed">{f.a}</p>
         </details>

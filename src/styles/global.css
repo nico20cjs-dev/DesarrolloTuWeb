@@ -22,20 +22,36 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── Tokens de diseño ─────────────────────────────────────────────────────
+   Todos los colores del sitio salen de acá: en los componentes no se escriben
+   colores sueltos, se usan estos nombres. */
 @theme {
   --font-headline: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
+  /* Marca */
   --color-primary: #006da4;
   --color-primary-strong: #004d74;
   --color-primary-soft: #d8e2ff;
+  --color-accent-dark: #4fb3e8;   /* azul de la marca sobre fondo oscuro (logo) */
+
+  /* Texto y superficies (modo claro) */
   --color-ink: #051720;
   --color-ink-soft: #414754;
   --color-surface: #ffffff;
   --color-surface-low: #f4f7f9;
   --color-surface-mid: #edf1f5;
   --color-line: #c1c6d7;
+
+  /* Superficies del modo oscuro, de la más clara a la más profunda */
+  --color-night-raised: #0b2230;
+  --color-night: #051720;
+  --color-night-deep: #03111a;
+
+  /* WhatsApp */
   --color-whatsapp: #25d366;
+  --color-whatsapp-strong: #1ebe5b;
+  --color-whatsapp-ink: #052e16;
 }
 
 @layer base {
@@ -48,7 +64,7 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
   body {
-    @apply bg-surface text-ink font-sans antialiased dark:bg-[#051720] dark:text-slate-100;
+    @apply bg-surface text-ink font-sans antialiased dark:bg-night dark:text-slate-100;
   }
   h1, h2, h3, h4 {
     @apply font-headline text-balance;
@@ -57,18 +73,88 @@
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
   }
+  .dark :focus-visible {
+    outline-color: var(--color-accent-dark);
+  }
+  /* Sobre la banda azul el contorno azul no se vería: va en blanco */
+  .on-primary :focus-visible {
+    outline-color: white;
+  }
 }
 
+/* ── Estructura ───────────────────────────────────────────────────────── */
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-5 md:px-8;
 }
 
+/* Espaciado vertical estándar de una sección */
+@utility section {
+  @apply py-16 md:py-24;
+}
+
+/* Sección con fondo alternado (gris claro / noche profunda) */
+@utility section-alt {
+  @apply bg-surface-low dark:bg-night-deep;
+}
+
+/* ── Tipografía ───────────────────────────────────────────────────────── */
 @utility eyebrow {
-  @apply mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-primary dark:text-sky-300;
+  @apply mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-accent;
+}
+
+@utility heading-1 {
+  @apply text-4xl font-extrabold leading-tight md:text-5xl;
+}
+
+/* Título de sección grande (portada) */
+@utility heading-section {
+  @apply text-3xl font-extrabold md:text-5xl;
+}
+
+@utility heading-2 {
+  @apply text-3xl font-extrabold md:text-4xl;
+}
+
+/* Título chico en mayúsculas (columnas del pie) */
+@utility heading-caps {
+  @apply mb-3 font-sans text-xs font-bold uppercase tracking-widest text-subtle;
+}
+
+@utility muted {
+  @apply text-ink-soft dark:text-slate-300;
+}
+
+/* Texto secundario chico: cumple contraste AA en claro y en oscuro */
+@utility text-subtle {
+  @apply text-slate-600 dark:text-slate-400;
+}
+
+/* Color de acento: azul en claro, celeste en oscuro */
+@utility text-accent {
+  @apply text-primary dark:text-sky-300;
+}
+
+/* ── Links y botones ──────────────────────────────────────────────────── */
+/* Link del menú; la página actual (aria-current) queda resaltada */
+@utility nav-link {
+  @apply font-headline font-bold uppercase tracking-tight aria-[current=page]:text-primary dark:aria-[current=page]:text-sky-300;
+}
+
+@utility link-hover {
+  @apply transition-colors hover:text-primary dark:hover:text-sky-300;
+}
+
+/* Link de texto con flecha ("Ver más", "Visitar el sitio") */
+@utility link-arrow {
+  @apply inline-flex items-center gap-2 font-bold text-accent;
 }
 
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-bold uppercase tracking-wider transition-colors font-headline;
+}
+
+@utility btn-sm {
+  @apply px-4 py-2.5 text-xs;
 }
 
 @utility btn-primary {
@@ -79,29 +165,60 @@
   @apply btn border border-line text-ink hover:bg-surface-mid dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800;
 }
 
-@utility btn-whatsapp {
-  @apply btn bg-whatsapp text-[#052e16] hover:bg-[#1ebe5b];
+/* Botón con borde blanco, para usar sobre la banda azul */
+@utility btn-on-primary {
+  @apply btn border border-white/60 text-white hover:bg-white/10;
 }
 
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-whatsapp-ink hover:bg-whatsapp-strong;
+}
+
+/* Link "Saltar al contenido": invisible hasta que se llega con el teclado */
+@utility skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink;
+}
+
+/* Aviso de cookies, fijo abajo */
+@utility cookie-banner {
+  @apply fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-lg border border-line/60 bg-white p-5 text-sm text-ink-soft shadow-xl sm:flex sm:items-center sm:gap-5 dark:border-slate-700 dark:bg-night-raised dark:text-slate-300;
+}
+
+/* Botón flotante de WhatsApp */
+@utility whatsapp-float {
+  @apply fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition-transform hover:scale-105;
+}
+
+/* ── Bloques ──────────────────────────────────────────────────────────── */
 @utility card {
   @apply rounded-lg border border-line/60 bg-surface p-7 dark:border-slate-700 dark:bg-slate-900;
 }
 
-@utility muted {
-  @apply text-ink-soft dark:text-slate-300;
+/* Etiqueta redondeada (servicios de un proyecto) */
+@utility chip {
+  @apply rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary dark:bg-sky-300/10 dark:text-sky-300;
 }
 
-@layer components {
-  .prose-page h2 {
-    @apply mt-12 mb-4 text-2xl font-extrabold md:text-3xl;
-  }
-  .prose-page h3 {
-    @apply mt-8 mb-3 text-xl font-bold;
-  }
-  .prose-page p, .prose-page li {
-    @apply leading-relaxed text-ink-soft dark:text-slate-300;
-  }
-  .prose-page p { @apply mb-4; }
-  .prose-page ul { @apply mb-4 list-disc space-y-2 pl-6; }
-  .prose-page a { @apply font-semibold text-primary underline underline-offset-2 dark:text-sky-300; }
+/* Pregunta frecuente desplegable: sin el triángulo nativo (también en Safari) */
+@utility faq-summary {
+  @apply flex cursor-pointer list-none items-center justify-between gap-4 font-headline text-lg font-bold [&::-webkit-details-marker]:hidden;
+}
+
+/* ── Formularios ──────────────────────────────────────────────────────── */
+@utility form-label {
+  @apply mb-2 block text-sm font-semibold;
+}
+
+@utility form-field {
+  @apply w-full rounded-md border border-line bg-white px-4 py-3 text-ink placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400;
+}
+
+/* ── Texto largo (Nosotros, Privacidad) ───────────────────────────────── */
+@utility prose-page {
+  & h2 { @apply mt-12 mb-4 text-2xl font-extrabold md:text-3xl; }
+  & h3 { @apply mt-8 mb-3 text-xl font-bold; }
+  & p, & li { @apply leading-relaxed text-ink-soft dark:text-slate-300; }
+  & p { @apply mb-4; }
+  & ul { @apply mb-4 list-disc space-y-2 pl-6; }
+  & a { @apply font-semibold text-accent underline underline-offset-2; }
 }
