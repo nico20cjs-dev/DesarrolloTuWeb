@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { NAV, SITE } from '../config/site';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname.replace(/\.html$/, '');
@@ -6,9 +7,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <header class="sticky top-0 z-40 border-b border-line/50 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#051720]/90">
   <nav class="container-page flex h-16 items-center justify-between gap-4 md:h-20" aria-label="Principal">
-    <a href="/" class="flex items-center gap-2 font-headline text-xl font-black tracking-tight md:text-2xl">
-      <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8" />
-      <span>{SITE.name}</span>
+    <a href="/" class="text-xl md:text-2xl" aria-label={`${SITE.name}, inicio`}>
+      <Logo iconClass="h-7 w-7 md:h-8 md:w-8" />
     </a>
 
     <ul class="hidden items-center gap-8 lg:flex">

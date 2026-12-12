@@ -1,11 +1,12 @@
 ---
+import Logo from './Logo.astro';
 import { NAV, SERVICES, SITE, whatsappUrl } from '../config/site';
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-line/50 bg-surface-low dark:border-slate-800 dark:bg-[#03111a]">
   <div class="container-page grid gap-10 py-14 md:grid-cols-4">
     <div class="md:col-span-2">
-      <p class="font-headline text-2xl font-black tracking-tight">{SITE.name}</p>
+      <p class="text-2xl"><Logo /></p>
       <p class="muted mt-3 max-w-sm text-sm">{SITE.tagline}. Trabajamos con negocios y creadores de toda la Argentina.</p>
     </div>
     <div>

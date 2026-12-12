@@ -1,0 +1,16 @@
+---
+// Logo de Dupla Web: dos corchetes enfrentados (< >) + "dupla web".
+// Los colores se adaptan solos al modo oscuro. Versiones sueltas en docs/marca/logo/.
+interface Props {
+  class?: string;
+  iconClass?: string;
+}
+const { class: className = '', iconClass = 'h-8 w-8' } = Astro.props;
+---
+<span class:list={['inline-flex items-center gap-2 font-headline font-extrabold lowercase tracking-tight', className]}>
+  <svg viewBox="0 0 64 64" class={iconClass} aria-hidden="true" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 14 L6 32 L23 50" class="stroke-primary dark:stroke-[#4fb3e8]" />
+    <path d="M41 14 L58 32 L41 50" class="stroke-ink dark:stroke-white" />
+  </svg>
+  <span>dupla web</span>
+</span>
