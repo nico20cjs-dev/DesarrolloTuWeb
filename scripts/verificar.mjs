@@ -44,7 +44,7 @@ for (const archivo of await listarHtml(DIST)) {
   const nombre = relative(DIST, archivo).split(sep).join('/');
 
   // 1. Sin estilos dentro del HTML: todo va en la hoja de estilos.
-  if (/\sstyle="/i.test(html)) fallar(nombre, 'tiene un atributo style="" (los estilos van en el CSS)');
+  if (/\sstyle=["']/i.test(html)) fallar(nombre, 'tiene un atributo style="" (los estilos van en el CSS)');
   if (/<style[\s>]/i.test(html)) fallar(nombre, 'tiene un bloque <style> (los estilos van en el CSS)');
 
   // 2. Scripts: solo archivos propios o el JSON-LD; nada de código suelto
@@ -77,7 +77,8 @@ for (const archivo of await listarHtml(DIST)) {
   for (const [a] of html.matchAll(/<a\b[^>]*>/gi)) {
     const href = atributo(a, 'href');
     if (!href) { fallar(nombre, `link sin href: ${a.slice(0, 80)}`); continue; }
-    if (atributo(a, 'target') === '_blank' && !/noopener/.test(atributo(a, 'rel') ?? '')) {
+    // noreferrer también implica noopener en los navegadores actuales.
+    if (atributo(a, 'target') === '_blank' && !/noopener|noreferrer/.test(atributo(a, 'rel') ?? '')) {
       fallar(nombre, `link a otra pestaña sin rel="noopener": ${href}`);
     }
     if (href.startsWith('/') && !href.startsWith('//') && !(await rutaInternaExiste(href))) {
@@ -90,8 +91,10 @@ for (const archivo of await listarHtml(DIST)) {
 if (!csp) fallar('netlify.toml', 'falta la Content-Security-Policy');
 if (directiva('script-src').includes("'unsafe-inline'")) fallar('netlify.toml', "script-src no debe permitir 'unsafe-inline'");
 if (directiva('style-src').includes("'unsafe-inline'")) fallar('netlify.toml', "style-src no debe permitir 'unsafe-inline'");
-for (const cabecera of ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy']) {
-  if (!toml.includes(cabecera)) fallar('netlify.toml', `falta la cabecera ${cabecera}`);
+// Solo cuentan las cabeceras realmente definidas (no las que aparecen en un comentario).
+const definidas = new Set([...toml.matchAll(/^\s*([A-Za-z-]+)\s*=\s*"/gm)].map((m) => m[1]));
+for (const cabecera of ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy', 'Cross-Origin-Resource-Policy']) {
+  if (!definidas.has(cabecera)) fallar('netlify.toml', `falta la cabecera ${cabecera}`);
 }
 
 if (errores.length) {

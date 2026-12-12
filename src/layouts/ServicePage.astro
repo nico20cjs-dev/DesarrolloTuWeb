@@ -118,9 +118,8 @@ const schema = [
       <span class="eyebrow">Cómo trabajamos</span>
       <h2 id="pasos-titulo" class="heading-2">Paso a paso</h2>
       <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {steps.map((s, i) => (
-          <li class="card">
-            <span class="font-headline text-3xl font-black text-primary/30 dark:text-sky-300/40" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        {steps.map((s) => (
+          <li class="card step">
             <h3 class="mt-3 text-lg font-bold">{s.title}</h3>
             <p class="muted mt-2 text-sm leading-relaxed">{s.text}</p>
           </li>

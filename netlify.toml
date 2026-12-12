@@ -13,6 +13,8 @@
   [headers.values]
     # Qué puede cargar el sitio. Scripts: solo los propios, Google Analytics y el
     # script del tema (autorizado por su hash). Sin código ni estilos en línea.
+    # Si algún día se activan Google Signals o remarketing de Ads, hay que sumar
+    # https://*.g.doubleclick.net y https://www.google.com en img-src y connect-src.
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-hYXt6a65cJWCTDORc+j6JAjNZpO4WDrEOISZxYaDlM8=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"

@@ -137,7 +137,7 @@
 /* ── Links y botones ──────────────────────────────────────────────────── */
 /* Link del menú; la página actual (aria-current) queda resaltada */
 @utility nav-link {
-  @apply font-headline font-bold uppercase tracking-tight aria-[current=page]:text-primary dark:aria-[current=page]:text-sky-300;
+  @apply font-headline font-bold uppercase tracking-tight aria-[current=page]:text-primary aria-[current=page]:hover:text-primary dark:aria-[current=page]:text-sky-300 dark:aria-[current=page]:hover:text-sky-300;
 }
 
 @utility link-hover {
@@ -192,6 +192,16 @@
 /* ── Bloques ──────────────────────────────────────────────────────────── */
 @utility card {
   @apply rounded-lg border border-line/60 bg-surface p-7 dark:border-slate-700 dark:bg-slate-900;
+}
+
+/* Paso numerado (01, 02…): el número lo dibuja el CSS a partir del orden de
+   la lista <ol>, así no se repite en el texto y los lectores de pantalla no lo
+   leen dos veces. */
+@utility step {
+  &::before {
+    content: counter(list-item, decimal-leading-zero);
+    @apply block font-headline text-3xl font-black text-primary/40 dark:text-sky-300/50;
+  }
 }
 
 /* Etiqueta redondeada (servicios de un proyecto) */
