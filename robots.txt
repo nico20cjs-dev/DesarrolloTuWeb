@@ -11,7 +11,7 @@ Disallow: /*.php
 Disallow: /*config*
 
 # Sitemap location
-Sitemap: https://desarrollotuweb.com/sitemap.xml
+Sitemap: https://desarrollotuweb.netlify.app/sitemap.xml
 
 # Specific rules for major search engines
 User-agent: Googlebot
