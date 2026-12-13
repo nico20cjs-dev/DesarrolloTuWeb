@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Dupla Web',
-  tagline: 'Estudio digital: sitios web, SEO, Google Ads y cursos online',
+  tagline: 'Estudio de diseño web, SEO y Google Ads',
   url: 'https://duplaweb.com.ar',
   email: 'info.duplaweb@gmail.com',
   whatsappNumber: '5491160288712',
