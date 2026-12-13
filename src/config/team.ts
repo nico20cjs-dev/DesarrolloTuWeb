@@ -2,6 +2,7 @@
 // asigna en `photo`; mientras no tenga, la página muestra su inicial.
 import type { ImageMetadata } from 'astro';
 import fotoMartin from '../assets/img/Martin.jpg';
+import fotoNicolas from '../assets/img/Nicolas.jpg';
 
 export type Member = {
   name: string;
@@ -17,6 +18,7 @@ export const TEAM: readonly Member[] = [
     name: 'Nicolás',
     role: 'Diseño y desarrollo web',
     bio: 'Arma cada sitio: diseño, programación y que todo funcione rápido en cualquier pantalla.',
+    photo: fotoNicolas,
   },
   {
     name: 'Martín',
