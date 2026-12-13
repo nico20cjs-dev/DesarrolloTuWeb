@@ -25,9 +25,51 @@ const service = getService('desarrollo-web');
     { title: 'Publicación', text: 'Lo publicamos, probamos todo en celulares reales y te lo entregamos.' },
   ]}
   faqs={[
-    { q: '¿Cuánto cuesta un sitio web?', a: 'Depende de cuántas páginas y funciones necesites. Te pasamos un presupuesto en pesos después de una primera charla, sin compromiso.' },
-    { q: '¿Cuánto tarda?', a: 'Un sitio institucional chico suele estar en pocas semanas. El plazo exacto lo definimos en la propuesta según el alcance.' },
-    { q: '¿Necesito tener dominio y hosting?', a: 'No hace falta que lo tengas resuelto: te asesoramos para elegir y registrar el dominio, y nos ocupamos de la publicación.' },
+    { q: '¿Cuánto cuesta un sitio web?', a: 'Un sitio a medida arranca en $299.000 en un solo pago, o $39.000 por mes con el plan de suscripción. El presupuesto final, en pesos, depende de cuántas páginas y funciones necesites, y te lo pasamos después de una primera charla, sin compromiso.' },
+    { q: '¿Cuánto tarda?', a: 'Un sitio a medida está listo en 5 días hábiles desde que recibimos todo el material: textos, fotos y logo. Si el proyecto es más grande, el plazo lo definimos en la propuesta.' },
+    { q: '¿Necesito tener dominio y hosting?', a: 'No hace falta que lo tengas resuelto. El dominio (por ejemplo, tunegocio.com.ar) se registra a tu nombre y su costo anual lo abonás en NIC Argentina. El nombre está sujeto a disponibilidad al momento de registrarlo: si no está libre, te proponemos alternativas. El hosting también queda a tu nombre, o lo incluimos con el plan de suscripción.' },
     { q: '¿Voy a poder cambiar cosas después?', a: 'Sí. Definimos juntos qué partes vas a querer actualizar y armamos el sitio para que sea simple hacerlo, o lo hacemos nosotros.' },
   ]}
+  plans={[
+    {
+      name: 'Sitio a medida',
+      price: 299000,
+      from: true,
+      period: 'pago único',
+      note: 'Listo en 5 días hábiles desde que recibimos todo el material.',
+      features: [
+        'Diseño a medida y redacción de textos',
+        'Botón de WhatsApp y formulario de contacto',
+        'Adaptado a celulares, tablets y computadoras',
+        'HTTPS y 2 rondas de cambios',
+        'Dominio y hosting a tu nombre',
+      ],
+    },
+    {
+      name: 'Sitio como servicio',
+      price: 39000,
+      from: true,
+      period: 'por mes',
+      note: 'Más $99.000 al inicio. Permanencia mínima de 6 meses; al cumplirla, el código es tuyo.',
+      features: [
+        'Todo lo del sitio a medida',
+        'Hosting incluido',
+        'Hasta 3 ajustes por mes: textos, fotos o precios',
+      ],
+    },
+    {
+      name: 'Mantenimiento',
+      price: 29000,
+      from: true,
+      period: 'por mes',
+      note: 'Opcional, para el sitio a medida.',
+      features: [
+        'Monitoreo de que el sitio esté online',
+        'Copias de seguridad',
+        'Actualizaciones de seguridad',
+        '2 ajustes por mes',
+      ],
+    },
+  ]}
+  plansNote="Valores de diciembre de 2026. Se paga 50 % para empezar y 50 % contra entrega, por transferencia o Mercado Pago. Los presupuestos son válidos por 15 días y las cuotas mensuales se actualizan cada 3 meses según la inflación. El costo anual del dominio se paga aparte, en NIC Argentina."
 />

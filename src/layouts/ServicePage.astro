@@ -10,6 +10,8 @@ export type Plan = {
   name: string;
   /** Precio en pesos argentinos, sin decimales. */
   price: number;
+  /** Muestra "desde" antes del precio cuando el final depende del proyecto. */
+  from?: boolean;
   /** Cada cuánto se paga: "pago único", "por mes"… */
   period: string;
   /** Aclaración debajo del precio (opcional). */
@@ -97,6 +99,7 @@ const schema = [
           <li class="card flex flex-col">
             <h3 class="text-lg font-bold">{p.name}</h3>
             <p class="mt-4">
+              {p.from && <span class="muted text-sm">Desde </span>}
               <span class="font-headline text-3xl font-extrabold">{ars.format(p.price)}</span>
               <span class="muted text-sm"> {p.period}</span>
             </p>
