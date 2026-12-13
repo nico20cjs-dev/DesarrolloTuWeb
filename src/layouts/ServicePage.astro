@@ -8,12 +8,12 @@ import { ORGANIZATION_ID, breadcrumb } from '../config/schema';
 
 export type Plan = {
   name: string;
-  /** Precio en pesos argentinos, sin decimales. */
-  price: number;
+  /** Precio en pesos argentinos, sin decimales. Sin precio, se muestra «A cotizar». */
+  price?: number;
   /** Muestra "desde" antes del precio cuando el final depende del proyecto. */
   from?: boolean;
   /** Cada cuánto se paga: "pago único", "por mes"… */
-  period: string;
+  period?: string;
   /** Aclaración debajo del precio (opcional). */
   note?: string;
   features: string[];
@@ -46,7 +46,9 @@ const schema = [
     areaServed: { '@type': 'Country', name: 'Argentina' },
     provider: { '@id': ORGANIZATION_ID },
     ...(plans.length > 0 && {
-      offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'ARS' })),
+      offers: plans
+        .filter((p) => p.price !== undefined)
+        .map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'ARS' })),
     }),
   },
   {
@@ -94,14 +96,20 @@ const schema = [
     <section class="container-page section pt-0 md:pt-0" aria-labelledby="paquetes-titulo">
       <span class="eyebrow">Paquetes</span>
       <h2 id="paquetes-titulo" class="heading-2">Cuánto cuesta</h2>
-      <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul class:list={['mt-10 grid gap-6 md:grid-cols-2', plans.length % 2 === 0 ? '' : 'lg:grid-cols-3']}>
         {plans.map((p) => (
           <li class="card flex flex-col">
             <h3 class="text-lg font-bold">{p.name}</h3>
             <p class="mt-4">
-              {p.from && <span class="muted text-sm">Desde </span>}
-              <span class="font-headline text-3xl font-extrabold">{ars.format(p.price)}</span>
-              <span class="muted text-sm"> {p.period}</span>
+              {p.price === undefined ? (
+                <span class="font-headline text-3xl font-extrabold">A cotizar</span>
+              ) : (
+                <>
+                  {p.from && <span class="muted text-sm">Desde </span>}
+                  <span class="font-headline text-3xl font-extrabold">{ars.format(p.price)}</span>
+                  <span class="muted text-sm"> {p.period}</span>
+                </>
+              )}
             </p>
             {p.note && <p class="text-subtle mt-1 text-sm">{p.note}</p>}
             <ul class="mt-6 space-y-3">

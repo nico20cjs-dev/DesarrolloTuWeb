@@ -28,6 +28,8 @@ const service = getService('desarrollo-web');
     { q: '¿Cuánto cuesta un sitio web?', a: 'Un sitio a medida arranca en $299.000 en un solo pago, o $39.000 por mes con el plan de suscripción. El presupuesto final, en pesos, depende de cuántas páginas y funciones necesites, y te lo pasamos después de una primera charla, sin compromiso.' },
     { q: '¿Cuánto tarda?', a: 'Un sitio a medida está listo en 5 días hábiles desde que recibimos todo el material: textos, fotos y logo. Si el proyecto es más grande, el plazo lo definimos en la propuesta.' },
     { q: '¿Necesito tener dominio y hosting?', a: 'No hace falta que lo tengas resuelto. El dominio (por ejemplo, tunegocio.com.ar) se registra a tu nombre y su costo anual lo abonás en NIC Argentina. El nombre está sujeto a disponibilidad al momento de registrarlo: si no está libre, te proponemos alternativas. El hosting también queda a tu nombre, o lo incluimos con el plan de suscripción.' },
+    { q: '¿Qué entra en el precio del sitio a medida?', a: 'Un sitio de presentación de tu marca o tus servicios, de hasta 5 secciones: por ejemplo inicio, servicios, nosotros, una galería chica y contacto. No es lo mismo una página con tu foto, dos párrafos y un formulario que un sitio con una galería completa de tus obras y un blog con años de notas: lo segundo lo cotizamos aparte.' },
+    { q: '¿Hacen sitios con base de datos o sistemas a medida?', a: 'Sí. Sitios con usuarios, panel para cargar contenido, reservas o turnos, o conectados con otros sistemas. Como cada uno es distinto, los cotizamos según el alcance, después de una primera charla sin compromiso.' },
     { q: '¿Voy a poder cambiar cosas después?', a: 'Sí. Definimos juntos qué partes vas a querer actualizar y armamos el sitio para que sea simple hacerlo, o lo hacemos nosotros.' },
   ]}
   plans={[
@@ -36,8 +38,9 @@ const service = getService('desarrollo-web');
       price: 299000,
       from: true,
       period: 'pago único',
-      note: 'Listo en 5 días hábiles desde que recibimos todo el material.',
+      note: 'Sitio de presentación de tu marca o tus servicios. Listo en 5 días hábiles desde que recibimos todo el material.',
       features: [
+        'Hasta 5 secciones: por ejemplo inicio, servicios, nosotros, galería y contacto',
         'Diseño a medida y redacción de textos',
         'Botón de WhatsApp y formulario de contacto',
         'Adaptado a celulares, tablets y computadoras',
@@ -68,6 +71,16 @@ const service = getService('desarrollo-web');
         'Copias de seguridad',
         'Actualizaciones de seguridad',
         '2 ajustes por mes',
+      ],
+    },
+    {
+      name: 'Proyecto a medida',
+      note: 'Para sitios más grandes o con funciones propias. Lo cotizamos después de una primera charla.',
+      features: [
+        'Más de 5 secciones, galerías o portfolios completos',
+        'Blog o novedades que cargás vos',
+        'Base de datos, usuarios y panel de administración',
+        'Reservas, turnos o integraciones con otros sistemas',
       ],
     },
   ]}
