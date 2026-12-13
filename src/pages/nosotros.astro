@@ -27,7 +27,7 @@ import { breadcrumb } from '../config/schema';
           </ul>
         </div>
       </div>
-      <ul class="grid content-start gap-6 sm:grid-cols-2 lg:col-span-5" aria-label="Equipo">
+      <ul class="grid content-start gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1" aria-label="Equipo">
         {TEAM.map((member) => (
           <li class="card text-center">
             {member.photo ? (
@@ -39,6 +39,8 @@ import { breadcrumb } from '../config/schema';
               <div class="text-accent mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-primary/10 font-headline text-4xl font-black dark:bg-sky-300/10" aria-hidden="true">{member.name[0]}</div>
             )}
             <p class="mt-4 font-headline text-lg font-bold">{member.name}</p>
+            <p class="text-accent text-sm font-semibold">{member.role}</p>
+            <p class="muted mt-3 text-sm leading-relaxed">{member.bio}</p>
           </li>
         ))}
       </ul>
